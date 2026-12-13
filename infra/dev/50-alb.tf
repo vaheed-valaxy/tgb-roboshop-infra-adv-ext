@@ -14,14 +14,26 @@ module "alb_sg" {
 # =========================================================================== #
 # Allow ALB traffic to frontend microservice(nodegroup) in EKS (8080)
 # =========================================================================== #
-resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
-  description = "Allow ALB traffic to ${each.key} microservice"
-  for_each = local.roboshop_microservices
+# resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
+#   description = "Allow ALB traffic to ${each.key} microservice"
+#   for_each = local.roboshop_microservices
 
-  type                     = "ingress"
-  from_port                = each.value.port    # 8080    
-  to_port                  = each.value.port    # 8080   
-  protocol                 = "tcp"
+#   type                     = "ingress"
+#   from_port                = each.value.port    # 8080    
+#   to_port                  = each.value.port    # 8080   
+#   protocol                 = "tcp"
+
+#   security_group_id        = module.eks.node_security_group_id
+#   source_security_group_id = module.alb_sg.sg_id 
+# }
+
+resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
+  description = "Allow ALB to access RoboShop services on EKS nodes on port 8080"
+
+  type      = "ingress"
+  from_port = 8080
+  to_port   = 8080
+  protocol  = "tcp"
 
   security_group_id        = module.eks.node_security_group_id
   source_security_group_id = module.alb_sg.sg_id 
