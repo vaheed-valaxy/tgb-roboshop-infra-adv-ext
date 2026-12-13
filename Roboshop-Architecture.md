@@ -3,6 +3,6 @@
 # ![Reloader Complete Flow](docs/Reloader.drawio.svg)  
 -->
 <div align="center">
-  <h2>Reloader Complete Flow</h2>
+  <h2>Roboshop Architecture Flow</h2>
   <img src="docs/Roboshop-Architecture.drawio.svg" alt="Roboshop Architecture" width="550"/>
 </div>  
