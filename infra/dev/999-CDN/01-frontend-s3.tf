@@ -41,7 +41,7 @@ data "aws_iam_policy_document" "frontend_bucket" {
 }
 
 # ====================================================== #
-# Attach Policy to frontend S3 Bucket
+# Attach Trust Policy to frontend S3 Bucket
 # ====================================================== #
 resource "aws_s3_bucket_policy" "frontend" {
   bucket = module.s3.bucket_id
