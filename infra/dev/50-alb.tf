@@ -52,7 +52,6 @@ module "alb" {
 
   depends_on = [
     module.alb_sg,
-    aws_security_group_rule.cloudfront_to_alb,
     aws_security_group_rule.alb_to_eks_nodegroup  
   ]
 }
