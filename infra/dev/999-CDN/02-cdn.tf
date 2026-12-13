@@ -2,7 +2,7 @@
 # OAC for the S3 origin
 # ====================================================== #
 resource "aws_cloudfront_origin_access_control" "frontend_oac" {
-  name                              = "${var.project}-${var.env}-frontend-oac"          # "roboshop-frontend-oac"
+  name                              = "${var.project}-${var.env}-frontend-oac"          # "roboshop-dev-frontend-oac"
   description                       = "Access control for RoboShop frontend S3 bucket"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
