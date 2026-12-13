@@ -52,16 +52,28 @@ data "aws_security_group" "cloudfront_vpc_origin_sg" {
 # ================================================================================ #
 # Allow CloudFront VPC Origin to access the internal ALB
 # ================================================================================ #
-resource "aws_vpc_security_group_ingress_rule" "cloudfront_to_internal_alb" {
+# resource "aws_vpc_security_group_ingress_rule" "cloudfront_to_internal_alb" {
+#   description = "Allow CloudFront VPC Origin to access internal ALB"
+
+#   from_port   = 80
+#   to_port     = 80
+#   ip_protocol = "tcp"
+
+#   security_group_id = local.internal_alb_sg_id          
+#   referenced_security_group_id = data.aws_security_group.cloudfront_vpc_origin_sg.id
+
+# }
+
+resource "aws_security_group_rule" "cloudfront_to_internal_alb" {
   description = "Allow CloudFront VPC Origin to access internal ALB"
-  
-  security_group_id = local.internal_alb_sg_id          
-  referenced_security_group_id = data.aws_security_group.cloudfront_vpc_origin_sg.id
 
-  ip_protocol = "tcp"
-
+  type      = "ingress"
   from_port = 80
   to_port   = 80
+  protocol  = "tcp"
+
+  security_group_id        = local.internal_alb_sg_id
+  source_security_group_id = data.aws_security_group.cloudfront_vpc_origin_sg.id  
 }
 
 # ====================================================== #
