@@ -4,5 +4,5 @@
 -->
 <div align="center">
   <h2>Roboshop Architecture Flow</h2>
-  <img src="docs/roboshop-architecture.drawio.svg" alt="Roboshop Architecture" width="550"/>
+  <img src="/docs/roboshop-architecture.drawio.svg" alt="Roboshop Architecture" width="550"/>
 </div>  
