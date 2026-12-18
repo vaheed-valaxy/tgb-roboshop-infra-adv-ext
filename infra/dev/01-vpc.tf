@@ -68,9 +68,9 @@ module "database_vpc" {
   tgw_subnet_count      = 2
 
   # No Private and Database Subnets
-  private_subnet_count  = 0
   public_subnet_count   = 0
-
+  private_subnet_count  = 0
+  
   vpc_cidr             = "10.102.0.0/16"
   database_subnet_cidr = ["10.102.21.0/24", "10.102.22.0/24"]
   tgw_subnet_cidr      = ["10.102.41.0/28", "10.102.42.0/28"]
