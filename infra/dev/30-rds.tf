@@ -35,10 +35,10 @@ resource "aws_security_group_rule" "backend_to_mysql" {
 module "rds" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/rds"
   env    = var.env     # For snapshot, deletion_protection settings
-  database_subnet_ids  = module.vpc.database_subnet_ids     # For subnet group creation
+  database_subnet_ids  = module.vpc.database_subnet_ids        # For subnet group creation
 
   identifier              = local.identifier
-  availability_zone       = local.availability_zone        # var.availability_zone
+  availability_zone       = local.rds_availability_zone        # var.availability_zone
   engine                  = "mysql"
   engine_version          = "8.0.46"
   instance_class          = "db.t3.micro"
