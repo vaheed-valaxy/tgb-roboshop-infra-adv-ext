@@ -2,7 +2,7 @@
 module "bastion_sg" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/sg"
 
-  vpc_id         = module.vpc.vpc_id
+  vpc_id         = module.public_vpc.vpc_id
   sg_name        = local.bastion_sg_name
   sg_description = "Bastion Instance Security Group"
 
@@ -33,11 +33,11 @@ resource "aws_security_group_rule" "bastion_to_argocd" {
 module "bastion_ec2" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/ec2"
 
-  ami_id                      = var.ami_id                        # "ami-0ea87431b78a82070"
-  instance_type               = "t3.micro"                        # var.instance_type
-  public_key_name             = var.public_key_name               # "us-east-1"
-  sg_ids                      = [module.bastion_sg.sg_id]         # [local.sg_id]
-  subnet_id                   = module.vpc.public_subnet_ids[0]   # local.public_subnet_ids[0] 
+  ami_id                      = var.ami_id                               # "ami-0ea87431b78a82070"
+  instance_type               = "t3.micro"                               # var.instance_type
+  public_key_name             = var.public_key_name                      # "us-east-1"
+  sg_ids                      = [module.bastion_sg.sg_id]                # [local.sg_id]
+  subnet_id                   = module.public_vpc.public_subnet_ids[0]   # local.public_subnet_ids[0] 
   associate_public_ip_address = true
   what_type_instance          = "BASTION"
 
