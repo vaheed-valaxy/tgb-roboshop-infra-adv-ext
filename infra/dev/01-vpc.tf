@@ -1,6 +1,6 @@
 # VPC-MODULE Calling
 
-module "egress_vpc" {
+module "public_vpc" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/vpc"       # Give the path to VPC MODULE accordingly
 
   vpc_name              = "roboshop_egress_vpc"
@@ -28,7 +28,7 @@ module "egress_vpc" {
   # eks_vpc_private_subnet_tags = local.eks_vpc_private_subnet_tags      # For ELB (internal) purpose
 }
 
-module "eks_vpc" {
+module "eks_private_vpc" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/vpc"       # Give the path to VPC MODULE accordingly
 
   vpc_name              = "roboshop_eks_vpc"
