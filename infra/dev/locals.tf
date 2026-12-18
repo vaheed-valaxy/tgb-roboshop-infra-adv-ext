@@ -33,10 +33,10 @@ locals {
   aws_secret_name = "/${var.project}/${var.env}/secret-credentials"      # /roboshop/dev/secret-credentials
 
   # RDS Variables
-  identifier                 = "${local.resource_name}-mysql"
-  availability_zone          = module.vpc.availability_zones[0]
+  identifier                = "${local.resource_name}-mysql"
+  rds_availability_zone     = module.database_vpc.availability_zones[0]
   roboshop_secret_json      = jsondecode(data.aws_secretsmanager_secret_version.roboshop_secret_value.secret_string)
-  db_subnet_group_name       = "${local.resource_name}-mysql-rds-db-subnet-group"
+  db_subnet_group_name      = "${local.resource_name}-mysql-rds-db-subnet-group"
   
   # rds_vpc_security_group_ids = [module.eks.cluster_security_group_id, module.bastion_sg.sg_id]
 
