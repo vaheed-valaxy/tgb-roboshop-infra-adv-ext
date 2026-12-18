@@ -11,9 +11,9 @@ locals {
   bastion_sg_id   = module.bastion_sg.sg_id
   alb_sg_name     = "${local.resource_name}-alb-sg"
 
-  eks_cluster_name       = "${local.resource_name}-eks-cluster"            # roboshop-dev-eks-cluster
-  eks_cluster_subnet_ids = module.vpc.private_subnet_ids
-  eks_node_subnet_ids    = module.vpc.private_subnet_ids
+  eks_cluster_name       = "${local.resource_name}-eks-cluster"          # roboshop-dev-eks-cluster
+  eks_cluster_subnet_ids = module.eks_private_vpc.private_subnet_ids
+  eks_node_subnet_ids    = module.eks_private_vpc.private_subnet_ids
 
   eks_vpc_public_subnet_tags = {
     "kubernetes.io/role/elb" = "1"
