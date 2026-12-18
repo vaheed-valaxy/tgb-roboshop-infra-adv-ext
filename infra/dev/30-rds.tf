@@ -1,7 +1,7 @@
 module "rds_mysql_sg" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/sg"
 
-  vpc_id         = module.vpc.vpc_id
+  vpc_id         = module.database_vpc.vpc_id
   sg_name        = "${local.resource_name}-rds-mysql-sg"
   sg_description = "Mysql RDS Instance Security Group"
 
@@ -35,7 +35,7 @@ resource "aws_security_group_rule" "backend_to_mysql" {
 module "rds" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/rds"
   env    = var.env     # For snapshot, deletion_protection settings
-  database_subnet_ids  = module.vpc.database_subnet_ids        # For subnet group creation
+  database_subnet_ids  = module.database_vpc.database_subnet_ids        # For subnet group creation
 
   identifier              = local.identifier
   availability_zone       = local.rds_availability_zone        # var.availability_zone
