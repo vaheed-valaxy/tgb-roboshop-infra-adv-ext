@@ -32,7 +32,7 @@ module "private_eks_vpc_tgw" {
   primary_network_interface_id = module.nat_instance.primary_network_interface_id  
 }
 
-module "private_eks_vpc_tgw" {
+module "database_vpc_tgw" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"       # Give the path to VPC MODULE accordingly
 
   project = var.project
