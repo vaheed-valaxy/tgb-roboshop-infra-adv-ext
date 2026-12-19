@@ -1,6 +1,6 @@
-# ====================================================== #
+# ====================================================== 
 # S3-MODULE Calling
-# ====================================================== #
+# ====================================================== 
 module "s3" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/s3"      # Give the path to S3 MODULE accordingly
 
@@ -14,9 +14,9 @@ module "s3" {
   common_tags = local.common_tags
 }
 
-# ====================================================== #
+# ====================================================== 
 # Cloudfront Trust Policy
-# ====================================================== #
+# ====================================================== 
 data "aws_iam_policy_document" "frontend_bucket" {
 
   statement {
@@ -40,9 +40,9 @@ data "aws_iam_policy_document" "frontend_bucket" {
   }
 }
 
-# ====================================================== #
+# ====================================================== 
 # Attach Policy to frontend S3 Bucket
-# ====================================================== #
+# ====================================================== 
 resource "aws_s3_bucket_policy" "frontend" {
   bucket = module.s3.bucket_id
   policy = data.aws_iam_policy_document.frontend_bucket.json
@@ -50,9 +50,9 @@ resource "aws_s3_bucket_policy" "frontend" {
   depends_on = [module.s3]
 }
 
-# ====================================================== #
+# ====================================================== 
 # OAC for the S3 origin
-# ====================================================== #
+# ====================================================== 
 resource "aws_cloudfront_origin_access_control" "frontend_oac" {
   name                              = "${var.project}-${var.env}-frontend-oac"          # "roboshop-frontend-oac"
   description                       = "Access control for RoboShop frontend S3 bucket"
@@ -61,9 +61,9 @@ resource "aws_cloudfront_origin_access_control" "frontend_oac" {
   signing_protocol                  = "sigv4"
 }
 
-# ====================================================== #
+# ====================================================== 
 # Create Cloudfront Distribution
-# ====================================================== #
+# ====================================================== 
 # Retrieve managed Policies
 data "aws_cloudfront_cache_policy" "caching_optimized" {
   name = "Managed-CachingOptimized"
