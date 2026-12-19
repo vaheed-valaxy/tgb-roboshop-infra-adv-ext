@@ -3,7 +3,7 @@
 module "public_vpc" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/vpc"       # Give the path to VPC MODULE accordingly
 
-  vpc_name              = "roboshop_egress_vpc"
+  vpc_name              = "roboshop_public_vpc"
 
   # All the counts should be same 
   azs_count             = 2
