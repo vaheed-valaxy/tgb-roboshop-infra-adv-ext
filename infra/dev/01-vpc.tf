@@ -8,7 +8,7 @@ module "public_vpc" {
   # All the counts should be same 
   azs_count             = 2
   public_subnet_count   = 2
-  tgw_subnet_count      = 2
+  # tgw_subnet_count      = 2
 
   # No Private and Database Subnets
   private_subnet_count  = 0
@@ -16,7 +16,7 @@ module "public_vpc" {
 
   vpc_cidr             = "10.100.0.0/16"
   public_subnet_cidr   = ["10.100.1.0/24", "10.100.2.0/24"]
-  tgw_subnet_cidr      = ["10.100.41.0/28", "10.100.42.0/28"]
+  # tgw_subnet_cidr      = ["10.100.41.0/28", "10.100.42.0/28"]
 
   project      = var.project
   env          = var.env
@@ -36,7 +36,7 @@ module "eks_private_vpc" {
   # All the counts should be same 
   azs_count             = 2
   private_subnet_count  = 2
-  tgw_subnet_count      = 2
+  # tgw_subnet_count      = 2
 
   # No Public and Database Subnets
   public_subnet_count   = 0
@@ -44,7 +44,7 @@ module "eks_private_vpc" {
 
   vpc_cidr             = "10.101.0.0/16"
   private_subnet_cidr  = ["10.101.11.0/24", "10.101.12.0/24"]
-  tgw_subnet_cidr      = ["10.101.41.0/28", "10.101.42.0/28"]
+  # tgw_subnet_cidr      = ["10.101.41.0/28", "10.101.42.0/28"]
 
   project      = var.project
   env          = var.env
@@ -65,7 +65,7 @@ module "database_vpc" {
   # All the counts should be same 
   azs_count             = 2
   database_subnet_count = 2
-  tgw_subnet_count      = 2
+  # tgw_subnet_count      = 2
 
   # No Private and Database Subnets
   public_subnet_count   = 0
@@ -73,7 +73,7 @@ module "database_vpc" {
   
   vpc_cidr             = "10.102.0.0/16"
   database_subnet_cidr = ["10.102.21.0/24", "10.102.22.0/24"]
-  tgw_subnet_cidr      = ["10.102.41.0/28", "10.102.42.0/28"]
+  # tgw_subnet_cidr      = ["10.102.41.0/28", "10.102.42.0/28"]
 
   project      = var.project
   env          = var.env
