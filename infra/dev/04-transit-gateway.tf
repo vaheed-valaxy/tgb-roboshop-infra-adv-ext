@@ -1,73 +1,50 @@
-# ----------------------------------------------
-# Create TGW attachment subnets
-# ----------------------------------------------
+module "public_vpc_tgw" {
+  source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"       # Give the path to VPC MODULE accordingly
 
-resource "aws_subnet" "tgw" {
-  count = var.tgw_subnet_cidr != null ? length(var.tgw_subnet_cidr) : 0
+  project = var.project
+  env = var.env
+  common_tags = local.common_tags
+
+  tgw_subnet_cidr = ["10.100.41.0/28", "10.100.42.0/28"]
   
-  vpc_id                  = aws_vpc.vpc.id
-  cidr_block              = var.tgw_subnet_cidr[count.index]
-  availability_zone       = local.azs[count.index]
-  map_public_ip_on_launch = false
-
-  tags = merge(
-    var.common_tags,
-    {
-      Name = "${local.resource_name}-tgw-subnet-${local.azs[count.index]}"
-    },
-    var.eks_vpc_private_subnet_tags
-  )
-  depends_on = [aws_vpc.vpc]
+  vpc_id   = module.vpc.vpc_id
+  vpc_name = module.vpc.vpc_name
+  
+  internet_gateway_id = module.vpc.internet_gateway_id
+  availability_zones  = module.vpc.availability_zones
+  primary_network_interface_id = module.nat_instance.primary_network_interface_id  
 }
 
-# ----------------------------------------------------------
-# create tgw route table, routes and subnets association
-# ----------------------------------------------------------
+module "private_eks_vpc_tgw" {
+  source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"       # Give the path to VPC MODULE accordingly
 
-# Create tgw route table
-resource "aws_route_table" "tgw" {
-  count = var.tgw_subnet_cidr != null ? 1 : 0
-  vpc_id = aws_vpc.vpc.id
+  project = var.project
+  env = var.env
+  common_tags = local.common_tags
 
-  tags = merge(
-    var.common_tags,
-    {
-      Name = "${local.resource_name}-${local.vpc_name}-tgw-RT"
-    }
-  )
-  depends_on = [aws_subnet.tgw]
+  tgw_subnet_cidr = ["10.101.41.0/28", "10.101.42.0/28"]
+  
+  vpc_id   = module.vpc.vpc_id
+  vpc_name = module.vpc.vpc_name
+  
+  internet_gateway_id = module.vpc.internet_gateway_id
+  availability_zones  = module.vpc.availability_zones
+  primary_network_interface_id = module.nat_instance.primary_network_interface_id  
 }
 
-# add public route seperately
-resource "aws_route" "tgw" {
-  count = var.tgw_subnet_cidr != null ? 1 : 0
+module "private_eks_vpc_tgw" {
+  source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"       # Give the path to VPC MODULE accordingly
 
-  route_table_id         = aws_route_table.tgw[0].id
-  destination_cidr_block = "0.0.0.0/0"
-  gateway_id             = aws_internet_gateway.internet_gateway.id
+  project = var.project
+  env = var.env
+  common_tags = local.common_tags
 
-  depends_on = [aws_route_table.public]
-}
-
-# public route table association with public subnets
-resource "aws_route_table_association" "tgw" {
-  count = var.tgw_subnet_cidr != null ? length(var.tgw_subnet_cidr) : 0
+  tgw_subnet_cidr = ["10.102.41.0/28", "10.102.42.0/28"]
   
-  subnet_id      = aws_subnet.tgw[count.index].id                      
-  route_table_id = aws_route_table.tgw[0].id
+  vpc_id   = module.vpc.vpc_id
+  vpc_name = module.vpc.vpc_name
   
-   lifecycle {
-    create_before_destroy = true  # Ensures new association is created before destroying the old one
-  }
-}
-
-
-# Route internet traffic arriving through TGW to the NAT instance (This is the main step).
-
-resource "aws_route" "tgw_to_nat_route" {
-  count = var.tgw_route_table_id != null ? 1 : 0
-  
-  route_table_id         =  var.tgw_route_table_id                        # module.vpc.private_route_table_id
-  destination_cidr_block = "0.0.0.0/0"
-  network_interface_id   =  module.ec2.primary_network_interface_id       # aws_instance.nat_instance.primary_network_interface_id
+  internet_gateway_id = module.vpc.internet_gateway_id
+  availability_zones  = module.vpc.availability_zones
+  primary_network_interface_id = module.nat_instance.primary_network_interface_id  
 }
