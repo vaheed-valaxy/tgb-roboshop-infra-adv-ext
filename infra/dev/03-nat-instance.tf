@@ -16,6 +16,8 @@ module "nat_instance" {
   root_volume_size                        = 8       # ( default: 8 )
   private_route_table_id                  = module.eks_private_vpc.private_route_table_id    # NAT purpose
   database_route_table_id                 = module.database_vpc.database_route_table_id      # NAT purpose
+  
+  tgw_route_table_id                      = module.public_vpc.tgw_route_table_id             # TGW-to-NAT purpose
 
   remote_ip_to_connect_nat_instance       = "0.0.0.0/0"      # For nat-instance sg  # "${var.remote_ip_to_connect_nat_instance}/32"
 
