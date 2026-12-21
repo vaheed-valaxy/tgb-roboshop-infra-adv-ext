@@ -19,9 +19,9 @@ module "public_vpc" {
   private_subnet_count  = 0
   database_subnet_count = 0
 
-  vpc_cidr             = "10.100.0.0/16"
-  public_subnet_cidr   = ["10.100.1.0/24", "10.100.2.0/24"]
-  # tgw_subnet_cidr      = ["10.100.41.0/28", "10.100.42.0/28"]
+  vpc_cidr             = "10.10.0.0/16"
+  public_subnet_cidr   = ["10.10.1.0/24", "10.10.2.0/24"]
+  # tgw_subnet_cidr      = ["10.10.41.0/28", "10.10.42.0/28"]
 
   project      = var.project
   env          = var.env
@@ -48,10 +48,10 @@ module "eks_private_vpc" {
   public_subnet_count   = 0
   database_subnet_count = 0
 
-  vpc_cidr             = "10.200.0.0/16"
-  private_subnet_cidr  = ["10.200.11.0/24", "10.200.12.0/24"]
-  alb_private_subnet_cidr = ["10.200.31.0/24", "10.200.32.0/24"]
-  # tgw_subnet_cidr      = ["10.200.41.0/28", "10.200.42.0/28"]
+  vpc_cidr             = "10.20.0.0/16"
+  private_subnet_cidr  = ["10.20.11.0/24", "10.20.12.0/24"]
+  alb_private_subnet_cidr = ["10.20.31.0/24", "10.20.32.0/24"]
+  # tgw_subnet_cidr      = ["10.20.41.0/28", "10.20.42.0/28"]
 
   project      = var.project
   env          = var.env
@@ -78,9 +78,9 @@ module "database_vpc" {
   public_subnet_count   = 0
   private_subnet_count  = 0
   
-  vpc_cidr             = "10.300.0.0/16"
-  database_subnet_cidr = ["10.300.21.0/24", "10.300.22.0/24"]
-  # tgw_subnet_cidr      = ["10.300.41.0/28", "10.300.42.0/28"]
+  vpc_cidr             = "10.30.0.0/16"
+  database_subnet_cidr = ["10.30.21.0/24", "10.30.22.0/24"]
+  # tgw_subnet_cidr      = ["10.30.41.0/28", "10.30.42.0/28"]
 
   project      = var.project
   env          = var.env
