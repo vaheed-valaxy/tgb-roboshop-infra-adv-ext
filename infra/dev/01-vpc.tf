@@ -41,7 +41,7 @@ module "eks_private_vpc" {
   # All the counts should be same 
   azs_count = 2
   private_subnet_count     = 2
-  alb_private_subnet_count = 2
+  alb_subnet_count = 2
   # tgw_subnet_count      = 2
 
   # No Public and Database Subnets
