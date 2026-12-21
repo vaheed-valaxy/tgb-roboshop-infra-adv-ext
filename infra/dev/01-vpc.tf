@@ -50,7 +50,7 @@ module "eks_private_vpc" {
 
   vpc_cidr             = "10.20.0.0/16"
   private_subnet_cidr  = ["10.20.11.0/24", "10.20.12.0/24"]
-  alb_private_subnet_cidr = ["10.20.31.0/24", "10.20.32.0/24"]
+  alb_subnet_cidr = ["10.20.31.0/24", "10.20.32.0/24"]
   # tgw_subnet_cidr      = ["10.20.41.0/28", "10.20.42.0/28"]
 
   project      = var.project
