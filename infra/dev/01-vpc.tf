@@ -1,10 +1,9 @@
-
 # VPC: "10.100.0.0./16"
-# Public Subnets:   ["10.100.1.0./16", "10.100.2.0/16"]
-# Private Subnets:  ["10.100.11.0./16", "10.100.12.0/16"]
-# Database Subnets: ["10.100.21.0./16", "10.100.22.0/16"]
-# ALB Subnets: ["10.100.31.0./16", "10.100.32.0/16"]
-# TGW Subnets: ["10.100.41.0./16", "10.100.42.0/16"]
+# Public Subnets:   ["10.100.1.0./24", "10.100.2.0/24"]
+# Private Subnets:  ["10.100.11.0./24", "10.100.12.0/24"]
+# Database Subnets: ["10.100.21.0./24", "10.100.22.0/24"]
+# ALB Subnets: ["10.100.31.0./24", "10.100.32.0/24"]
+# TGW Subnets: ["10.100.41.0./24", "10.100.42.0/24"]
 
 module "public_vpc" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/vpc"       # Give the path to VPC MODULE accordingly
