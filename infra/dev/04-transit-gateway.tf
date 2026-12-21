@@ -6,7 +6,7 @@ module "public_vpc_tgw_subnets" {
   common_tags = local.common_tags
 
   tgw_subnet_count = 2
-  tgw_subnet_cidr = ["10.100.41.0/28", "10.100.42.0/28"]
+  tgw_subnet_cidr = ["10.10.41.0/28", "10.10.42.0/28"]
 
   vpc_id             = module.public_vpc.vpc_id
   vpc_name           = module.public_vpc.vpc_name
@@ -23,7 +23,7 @@ module "eks_private_vpc_tgw_subnets" {
   common_tags = local.common_tags
 
   tgw_subnet_count = 2
-  tgw_subnet_cidr  = ["10.200.41.0/28", "10.200.42.0/28"]
+  tgw_subnet_cidr  = ["10.20.41.0/28", "10.20.42.0/28"]
 
   vpc_id             = module.eks_private_vpc.vpc_id
   vpc_name           = module.eks_private_vpc.vpc_name
@@ -40,7 +40,7 @@ module "database_vpc_tgw_subnets" {
   common_tags = local.common_tags
 
   tgw_subnet_count = 2
-  tgw_subnet_cidr  = ["10.300.41.0/28", "10.300.42.0/28"]
+  tgw_subnet_cidr  = ["10.30.41.0/28", "10.30.42.0/28"]
 
   vpc_id             = module.database_vpc.vpc_id
   vpc_name           = module.database_vpc.vpc_name
