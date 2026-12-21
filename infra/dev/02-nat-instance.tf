@@ -14,8 +14,8 @@ module "nat_instance" {
   # private_subnet_ids                    = local.private_subnet_ids                     # module.eks_private_vpc.private_subnet_ids 
 
   root_volume_size                        = 8       # ( default: 8 )
-  private_route_table_id                  = module.eks_private_vpc.private_route_table_id    # NAT purpose
-  database_route_table_id                 = module.database_vpc.database_route_table_id      # NAT purpose
+  # private_route_table_id                  = module.eks_private_vpc.private_route_table_id    # NAT purpose
+  # database_route_table_id                 = module.database_vpc.database_route_table_id      # NAT purpose
   
   tgw_route_table_id                      = module.public_vpc.tgw_route_table_id             # TGW-to-NAT purpose
 
