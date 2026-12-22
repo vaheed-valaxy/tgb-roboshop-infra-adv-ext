@@ -1,3 +1,6 @@
+# ---------------------------------------------
+# Create TGW Public Subnets
+# ---------------------------------------------
 module "public_vpc_tgw_subnets" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
 
@@ -13,6 +16,9 @@ module "public_vpc_tgw_subnets" {
   availability_zones = module.public_vpc.availability_zones
 }
 
+# ---------------------------------------------
+# Create TGW Private Subnets
+# ---------------------------------------------
 module "eks_private_vpc_tgw_subnets" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
 
@@ -28,6 +34,9 @@ module "eks_private_vpc_tgw_subnets" {
   availability_zones = module.eks_private_vpc.availability_zones
 }
 
+# ---------------------------------------------
+# Create TGW Database Subnets
+# ---------------------------------------------
 module "database_vpc_tgw_subnets" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
 
@@ -42,3 +51,7 @@ module "database_vpc_tgw_subnets" {
   vpc_name           = module.database_vpc.vpc_name
   availability_zones = module.database_vpc.availability_zones
 }
+
+
+
+
