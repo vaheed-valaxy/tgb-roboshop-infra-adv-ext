@@ -28,8 +28,6 @@ module "eks_private_vpc_tgw_subnets" {
   vpc_id             = module.eks_private_vpc.vpc_id
   vpc_name           = module.eks_private_vpc.vpc_name
   availability_zones = module.eks_private_vpc.availability_zones
-
-  # Do not pass the NAT instance ENI here.
 }
 
 module "database_vpc_tgw_subnets" {
