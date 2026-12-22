@@ -43,6 +43,6 @@ module "database_vpc_tgw_subnets" {
   tgw_subnet_cidr  = ["10.30.41.0/28", "10.30.42.0/28"]
 
   vpc_id             = module.database_vpc.vpc_id
-  vpc_name           = module.databse_vpc.vpc_name
+  vpc_name           = module.database_vpc.vpc_name
   availability_zones = module.database_vpc.availability_zones
 }
