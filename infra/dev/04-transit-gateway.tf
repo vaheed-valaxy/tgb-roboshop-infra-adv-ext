@@ -11,8 +11,6 @@ module "public_vpc_tgw_subnets" {
   vpc_id             = module.public_vpc.vpc_id
   vpc_name           = module.public_vpc.vpc_name
   availability_zones = module.public_vpc.availability_zones
-
-  primary_network_interface_id = module.nat_instance.primary_network_interface_id
 }
 
 module "eks_private_vpc_tgw_subnets" {
