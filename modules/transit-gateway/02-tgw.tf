@@ -2,7 +2,7 @@
 # Create Transit Gateway 
 # --------------------------------------------------
 resource "aws_ec2_transit_gateway" "tgw" {
-  description = "RoboShop DEV Transit Gateway"
+  description = "Transit Gateway"
   amazon_side_asn = 64512
   
   dns_support = "enable"
