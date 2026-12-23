@@ -3,7 +3,7 @@
 # -----------------------------------------------------------
 resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
   transit_gateway_id = aws_ec2_transit_gateway.tgw.id
-  vpc_id = module.public_vpc.vpc_id
+  vpc_id = var.vpc_id
   subnet_ids = module.public_vpc_tgw_subnets.tgw_subnet_ids
   
   dns_support = "enable"
