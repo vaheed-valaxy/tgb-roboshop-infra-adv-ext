@@ -29,7 +29,7 @@ resource "aws_route_table" "tgw" {
   tags = merge(
     var.common_tags,
     {
-      Name = "${local.resource_name}-${var.vpc_name}-tgw-rt"
+      Name = "${local.resource_name}-tgw-subnet-vpc-rt"
     }
   )
 }
