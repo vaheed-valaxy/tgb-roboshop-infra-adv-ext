@@ -8,7 +8,7 @@ resource "aws_ec2_transit_gateway_route_table" "public" {
   tags = merge(
     local.common_tags,
     {
-      Name = "roboshop-dev-egress-tgw-rt"
+      Name = "${var.project}-${var.env}-public-tgw-rt"
     }
   )
 }
@@ -23,7 +23,7 @@ resource "aws_ec2_transit_gateway_route_table" "eks" {
   tags = merge(
     local.common_tags,
     {
-      Name = "roboshop-dev-eks-tgw-rt"
+      Name = "${var.project}-${var.env}-eks-tgw-rt"
     }
   )
 }
@@ -38,7 +38,7 @@ resource "aws_ec2_transit_gateway_route_table" "database" {
   tags = merge(
     local.common_tags,
     {
-      Name = "roboshop-dev-database-tgw-rt"
+      Name = "${var.project}-${var.env}-database-tgw-rt"
     }
   )
 }
