@@ -1,3 +1,6 @@
+module "transit-gateway" {
+  source = "../../modules/transit-gateway"
+}
 # NAT-INSTANCE Module Calling
 module "nat_instance" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/nat-instance"
