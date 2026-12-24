@@ -6,7 +6,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
   vpc_id = local.public_vpc_id
   subnet_ids = module.public_vpc_tgw_subnets.tgw_subnet_ids
   
-  dns_support = "enable"
+  dns_support  = "enable"
   ipv6_support = "disable"
 
   tags = merge(
@@ -25,7 +25,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
   vpc_id = local.eks_private_vpc_id
   subnet_ids = module.eks_private_vpc_tgw_subnets.tgw_subnet_ids
   
-  dns_support = "enable"
+  dns_support  = "enable"
   ipv6_support = "disable"
 
   tags = merge(
@@ -44,7 +44,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "database" {
   vpc_id = local.database_vpc_id
   subnet_ids = module.database_vpc_tgw_subnets.tgw_subnet_ids
 
-  dns_support = "enable"
+  dns_support  = "enable"
   ipv6_support = "disable"
 
   tags = merge(
