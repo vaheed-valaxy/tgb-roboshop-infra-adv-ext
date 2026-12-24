@@ -3,7 +3,7 @@ output "tgw_subnet_ids" {
   value       = aws_subnet.tgw[*].id
 }
 
-output "tgw_attachment_route_table_id" {
+output "tgw_attachment_vpc_route_table_id" {
   description = "VPC route table associated with TGW attachment subnets"
   value       = try(aws_route_table.tgw[0].id, null)
 }
