@@ -27,7 +27,3 @@ variable "rabbitmq_password" {
   type      = string
   sensitive = true
 }
-
-# Transit Gateway
-variable "tgw_remote_state_s3_bucket"     { default = "roboshop-dev-tfstate-123" }
-variable "tgw_remote_state_s3_bucket_key" { default = "platform-addon/transit-gateway/terraform.tfstate" }
