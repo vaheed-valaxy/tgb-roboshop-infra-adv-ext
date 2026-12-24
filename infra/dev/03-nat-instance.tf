@@ -1,5 +1,9 @@
 module "transit-gateway" {
   source = "../../modules/transit-gateway"
+
+  project      = var.project
+  env          = var.env
+  common_tags  = local.common_tags
 }
 # NAT-INSTANCE Module Calling
 module "nat_instance" {
