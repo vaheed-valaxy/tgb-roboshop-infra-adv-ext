@@ -3,7 +3,7 @@
 # -----------------------------------------------------------
 resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
   transit_gateway_id = aws_ec2_transit_gateway.tgw.id
-  vpc_id = module.public_vpc.vpc_id
+  vpc_id = local.public_vpc_id
   subnet_ids = module.public_vpc_tgw_subnets.tgw_subnet_ids
   
   dns_support = "enable"
@@ -12,7 +12,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
   tags = merge(
     local.common_tags,
     {
-      Name = "roboshop-dev-egress-tgw-attachment"
+      Name = "${var.project}-${var.env}-public-tgw-attachment"
     }
   )
 }
@@ -22,7 +22,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
 # -----------------------------------------------------------
 resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
   transit_gateway_id = aws_ec2_transit_gateway.tgw.id
-  vpc_id = module.eks_private_vpc.vpc_id
+  vpc_id = local.eks_private_vpc_id
   subnet_ids = module.eks_private_vpc_tgw_subnets.tgw_subnet_ids
   
   dns_support = "enable"
@@ -31,7 +31,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
   tags = merge(
     local.common_tags,
     {
-      Name = "roboshop-dev-eks-tgw-attachment"
+      Name = "${var.project}-${var.env}-eks-tgw-attachment"
     }
   )
 }
@@ -41,7 +41,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
 # --------------------------------------------------------------
 resource "aws_ec2_transit_gateway_vpc_attachment" "database" {
   transit_gateway_id = aws_ec2_transit_gateway.tgw.id
-  vpc_id = module.database_vpc.vpc_id
+  vpc_id = local.database_vpc_id
   subnet_ids = module.database_vpc_tgw_subnets.tgw_subnet_ids
 
   dns_support = "enable"
@@ -50,7 +50,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "database" {
   tags = merge(
     local.common_tags,
     {
-      Name = "roboshop-dev-database-tgw-attachment"
+      Name = "${var.project}-${var.env}-database-tgw-attachment"
     }
   )
 }
