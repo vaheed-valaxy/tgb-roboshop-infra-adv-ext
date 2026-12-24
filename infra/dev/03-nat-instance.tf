@@ -17,7 +17,7 @@ module "nat_instance" {
   # private_route_table_id                  = module.eks_private_vpc.private_route_table_id                      # Private-to-NAT purpose
   # database_route_table_id                 = module.database_vpc.database_route_table_id                        # Database-to-NAT purpose
   
-  tgw_attachment_vpc_route_table_id = module.transit-gateway.tgw_attachment_vpc_route_table_id                   # TGW-to-NAT purpose
+  tgw_attachment_vpc_route_table_id = local.tgw_attachment_vpc_public_route_table_id                             # TGW-to-NAT purpose
 
   remote_ip_to_connect_nat_instance = "0.0.0.0/0"      # For nat-instance sg  # "${var.remote_ip_to_connect_nat_instance}/32"
 
