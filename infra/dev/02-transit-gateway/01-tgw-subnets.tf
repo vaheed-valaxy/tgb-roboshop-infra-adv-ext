@@ -1,45 +1,59 @@
-# --------------------------------------------------
-# Create TGW attachment subnets
-# --------------------------------------------------
-resource "aws_subnet" "tgw" {
-  count = var.tgw_subnet_count
+# ---------------------------------------------
+# Create TGW Public Subnets
+# ---------------------------------------------
+module "public_vpc_tgw_subnets" {
+  source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
+  
+  source = "../../modules/transit-gateway"
 
-  vpc_id            = var.vpc_id
-  cidr_block        = var.tgw_subnet_cidr[count.index]
-  availability_zone = var.availability_zones[count.index]
+  project     = var.project
+  env         = var.env
+  common_tags = var.common_tags
 
-  map_public_ip_on_launch = false
+  tgw_subnet_count = 2
+  tgw_subnet_cidr = ["10.10.41.0/28", "10.10.42.0/28"]
 
-  tags = merge(
-    var.common_tags,
-    {
-      Name = "${local.resource_name}-tgw-subnet-${var.availability_zones[count.index]}"
-    }
-  )
+  vpc_id             = module.public_vpc.vpc_id
+  vpc_name           = module.public_vpc.vpc_name
+  availability_zones = module.public_vpc.availability_zones
 }
 
-# --------------------------------------------------
-# TGW attachment subnet VPC route table
-# --------------------------------------------------
-resource "aws_route_table" "tgw" {
-  count = var.tgw_subnet_count > 0 ? 1 : 0
+# ---------------------------------------------
+# Create TGW Private Subnets
+# ---------------------------------------------
+module "eks_private_vpc_tgw_subnets" {
+  # source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
 
-  vpc_id = var.vpc_id
+  source = "../../modules/transit-gateway"
 
-  tags = merge(
-    var.common_tags,
-    {
-      Name = "${local.resource_name}-${var.vpc_name}-tgw-rt"
-    }
-  )
+  project     = var.project
+  env         = var.env
+  common_tags = var.common_tags
+
+  tgw_subnet_count = 2
+  tgw_subnet_cidr  = ["10.20.41.0/28", "10.20.42.0/28"]
+
+  vpc_id             = module.eks_private_vpc.vpc_id
+  vpc_name           = module.eks_private_vpc.vpc_name
+  availability_zones = module.eks_private_vpc.availability_zones
 }
 
-# --------------------------------------------------
-# Associate TGW subnets with VPC route table
-# --------------------------------------------------
-resource "aws_route_table_association" "tgw" {
-  count = length(aws_subnet.tgw)
+# ---------------------------------------------
+# Create TGW Database Subnets
+# ---------------------------------------------
+module "database_vpc_tgw_subnets" {
+  # source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
 
-  subnet_id      = aws_subnet.tgw[count.index].id
-  route_table_id = aws_route_table.tgw[0].id
+  source = "../../modules/transit-gateway"
+  
+  project     = var.project
+  env         = var.env
+  common_tags = var.common_tags
+
+  tgw_subnet_count = 2
+  tgw_subnet_cidr  = ["10.30.41.0/28", "10.30.42.0/28"]
+
+  vpc_id             = module.database_vpc.vpc_id
+  vpc_name           = module.database_vpc.vpc_name
+  availability_zones = module.database_vpc.availability_zones
 }
