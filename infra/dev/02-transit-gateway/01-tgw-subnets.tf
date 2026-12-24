@@ -14,8 +14,8 @@ module "public_vpc_tgw_subnets" {
   tgw_subnet_cidr = ["10.10.41.0/28", "10.10.42.0/28"]
 
   vpc_id             = module.public_vpc.vpc_id
-  vpc_name           = module.public_vpc.vpc_name
   availability_zones = module.public_vpc.availability_zones
+  # vpc_name           = module.public_vpc.vpc_name
 }
 
 # ---------------------------------------------
@@ -34,8 +34,8 @@ module "eks_private_vpc_tgw_subnets" {
   tgw_subnet_cidr  = ["10.20.41.0/28", "10.20.42.0/28"]
 
   vpc_id             = module.eks_private_vpc.vpc_id
-  vpc_name           = module.eks_private_vpc.vpc_name
   availability_zones = module.eks_private_vpc.availability_zones
+  # vpc_name           = module.eks_private_vpc.vpc_name
 }
 
 # ---------------------------------------------
@@ -54,6 +54,6 @@ module "database_vpc_tgw_subnets" {
   tgw_subnet_cidr  = ["10.30.41.0/28", "10.30.42.0/28"]
 
   vpc_id             = module.database_vpc.vpc_id
-  vpc_name           = module.database_vpc.vpc_name
   availability_zones = module.database_vpc.availability_zones
+  # vpc_name           = module.database_vpc.vpc_name
 }
