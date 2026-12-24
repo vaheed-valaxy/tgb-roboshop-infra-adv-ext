@@ -1,19 +1,13 @@
-variable "project" {
-  type = string
+variable "project" { type = string }
+variable "env"     { type = string }
+variable "vpc_id"  { type = string }
+variable "remote_state_s3_bucket"     { default = "roboshop-dev-tfstate-123" }       # To read VPC and EKS output values
+variable "remote_state_s3_bucket_key" { default = "roboshop-vpc-eks/terraform.tfstate" }
+  
+variable "common_tags" {
+  type    = map(string)
+  default = {}
 }
-
-variable "env" {
-  type = string
-}
-
-variable "vpc_id" {
-  type = string
-}
-
-variable "vpc_name" {
-  type = string
-}
-
 variable "availability_zones" {
   type    = list(string)
   default = []
@@ -44,7 +38,4 @@ variable "tgw_subnet_cidr" {
   }
 }
 
-variable "common_tags" {
-  type    = map(string)
-  default = {}
-}
+
