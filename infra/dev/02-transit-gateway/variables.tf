@@ -1,6 +1,7 @@
 variable "project" { type = string }
 variable "env"     { type = string }
 variable "vpc_id"  { type = string }
+
 variable "remote_state_s3_bucket"     { default = "roboshop-dev-tfstate-123" }       # To read VPC and EKS output values
 variable "remote_state_s3_bucket_key" { default = "roboshop-vpc-eks/terraform.tfstate" }
   
