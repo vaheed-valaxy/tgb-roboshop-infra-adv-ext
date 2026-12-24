@@ -40,9 +40,7 @@ locals {
   
   # rds_vpc_security_group_ids = [module.eks.cluster_security_group_id, module.bastion_sg.sg_id]
 
-  # Transit Gateway
-  tgw_attachment_vpc_public_route_table_id = data.terraform_remote_state.tgw.outputs.tgw_attachment_vpc_public_route_table_id    # For NAT purpose in public VPC 
-
+  
   # Roboshop Microservices
   roboshop_microservices = {
     catalogue = {
