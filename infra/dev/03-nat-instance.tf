@@ -1,16 +1,3 @@
-module "transit-gateway" {
-  # This module is calling only for "tgw_attachment_vpc_route_table_id" (which is output of a transit-gateway module)
-  
-  source = "../../modules/transit-gateway"
-
-  project      = var.project
-  env          = var.env
-  common_tags  = local.common_tags
-
-  vpc_id = module.public_vpc.vpc_id
-  tgw_subnet_count = 0
-}
-
 # NAT-INSTANCE Module Calling
 module "nat_instance" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/nat-instance"
