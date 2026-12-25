@@ -2,7 +2,6 @@ variable "project" { default = "roboshop" }
 variable "env"     { default = "dev" }
 variable "region"  { default = "us-east-1" }
 
-variable "vpc_id"  { default = null }
 variable "ami_id"  { default = "ami-0ea87431b78a82070" }
 variable "public_key_name" { default = "us-east-1" }
 
