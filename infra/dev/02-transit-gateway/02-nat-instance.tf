@@ -3,7 +3,7 @@ module "nat_instance" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/nat-instance"
  
   vpc_id                                  = local.public_vpc_id
-  source_cidrs                            = local.eks_private_vpc_cidr      # eks_private_vpc cidr  and/or database_vpc cidr 
+  source_cidrs                            = local.private_vpc_cidr          # private_vpc cidr  and/or database_vpc cidr 
   ami_id                                  = var.ami_id                      # "ami-0ea87431b78a82070"
   public_key_name                         = var.public_key_name             # "us-east-1"
   instance_type                           = "t3.micro"                      # var.instance_type
@@ -11,15 +11,15 @@ module "nat_instance" {
   public_subnet_ID_to_launch_nat_instance = local.public_subnet_ids[0]
   
   # public_subnet_cidr                      = module.public_vpc.public_subnet_cidr         # for private instance sg purpose
-  # private_subnet_cidr                     = module.eks_private_vpc.private_subnet_cidr   # for database instance sg purpose
+  # private_subnet_cidr                     = module.private_vpc.private_subnet_cidr       # for database instance sg purpose
   # private_subnet_ids                      = local.private_subnet_ids                     # module.eks_private_vpc.private_subnet_ids 
 
   root_volume_size                        = 8       # ( default: 8 )
   
-  # private_route_table_id                  = module.eks_private_vpc.private_route_table_id                      # Private-to-NAT purpose
-  # database_route_table_id                 = module.database_vpc.database_route_table_id                        # Database-to-NAT purpose
+  # private_route_table_id                  = module.private_vpc.private_route_table_id                      # Private-to-NAT purpose
+  # database_route_table_id                 = module.database_vpc.database_route_table_id                    # Database-to-NAT purpose
   
-  tgw_attachment_vpc_route_table_id = local.tgw_attachment_vpc_public_route_table_id                             # TGW-to-NAT purpose
+  tgw_attachment_vpc_route_table_id = local.tgw_attachment_vpc_public_route_table_id                         # TGW-to-NAT purpose
 
   remote_ip_to_connect_nat_instance = "0.0.0.0/0"      # For nat-instance sg  # "${var.remote_ip_to_connect_nat_instance}/32"
 
