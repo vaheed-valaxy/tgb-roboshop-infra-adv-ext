@@ -1,5 +1,5 @@
 # --------------------------------------------------------------------
-# Reference the Remote State from EKS Project
+# Reference the Remote State from VPC
 # --------------------------------------------------------------------
 data "terraform_remote_state" "vpc" {
   backend = "s3"
