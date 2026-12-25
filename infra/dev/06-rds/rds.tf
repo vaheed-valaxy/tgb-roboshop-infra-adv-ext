@@ -2,7 +2,7 @@ module "rds_mysql_sg" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/sg"
 
   vpc_id         = module.database_vpc.vpc_id
-  sg_name        = "${local.resource_name}-rds-mysql-sg"
+  sg_name        = local.mysql_rds_sg_name
   sg_description = "Mysql RDS Instance Security Group"
 
   common_tags    = local.common_tags
