@@ -7,11 +7,11 @@ resource "aws_ec2_transit_gateway_route_table_association" "public" {
 }
 
 # ----------------------------------------------------------------------
-# Associate EKS VPC attachment with EKS TGW Route Table
+# Associate Private EKS VPC attachment with EKS TGW Route Table
 # ----------------------------------------------------------------------
-resource "aws_ec2_transit_gateway_route_table_association" "eks" {
-  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.eks.id
-  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.eks.id
+resource "aws_ec2_transit_gateway_route_table_association" "private" {
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.private.id
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.private.id
 }
 
 # ----------------------------------------------------------------------
