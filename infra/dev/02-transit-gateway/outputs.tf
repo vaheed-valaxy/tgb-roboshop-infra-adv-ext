@@ -1,3 +1,8 @@
+output "nat_primary_network_interface_id" {
+  description = "NAT Primary Network Interface ID"
+  value       = module.nat_instance.primary_network_interface_id
+}
+  
 output "transit_gateway_id" {
   description = "RoboShop DEV Transit Gateway ID"
   value       = aws_ec2_transit_gateway.tgw.id
