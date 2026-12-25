@@ -8,7 +8,7 @@
 # ==================================================
 # PUBLIC / EGRESS VPC ROUTES
 # ==================================================
-resource "aws_route" "public_to_eks_tgw" {
+resource "aws_route" "public_to_private_tgw" {
   route_table_id         = local.tgw_attachment_vpc_public_route_table_id
   destination_cidr_block = "10.20.0.0/16"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
@@ -24,8 +24,8 @@ resource "aws_route" "public_to_database_tgw" {
 # EKS PRIVATE VPC ROUTES
 # ==================================================
 
-resource "aws_route" "eks_private_to_tgw" {
-  route_table_id         = local.tgw_attachment_vpc_eks_private_route_table_id
+resource "aws_route" "private_to_tgw" {
+  route_table_id         = local.tgw_attachment_vpc_private_route_table_id
   destination_cidr_block = "0.0.0.0/0"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
 }
@@ -40,7 +40,7 @@ resource "aws_route" "database_to_public_tgw" {
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
 }
 
-resource "aws_route" "database_to_eks_tgw" {
+resource "aws_route" "database_to_private_tgw" {
   route_table_id         = local.tgw_attachment_vpc_database_route_table_id
   destination_cidr_block = "10.20.0.0/16"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
