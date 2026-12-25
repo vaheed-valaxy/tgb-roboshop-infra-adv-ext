@@ -8,7 +8,7 @@ resource "aws_ec2_transit_gateway_route_table" "public" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${var.project}-${var.env}-public-tgw-rt"
+      Name = "${local.resource_name}-public-tgw-rt"
     }
   )
 }
@@ -23,7 +23,7 @@ resource "aws_ec2_transit_gateway_route_table" "eks" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${var.project}-${var.env}-eks-tgw-rt"
+      Name = "${local.resource_name}-private-tgw-rt"
     }
   )
 }
@@ -38,7 +38,7 @@ resource "aws_ec2_transit_gateway_route_table" "database" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${var.project}-${var.env}-database-tgw-rt"
+      Name = "${local.resource_name}-database-tgw-rt"
     }
   )
 }
