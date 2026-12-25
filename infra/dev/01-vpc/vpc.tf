@@ -8,12 +8,12 @@
 module "public_vpc" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/vpc"       # Give the path to VPC MODULE accordingly
 
-  vpc_name              = "roboshop_public_vpc"
+  vpc_name = "roboshop_public_vpc"
 
   # All the counts should be same 
-  azs_count             = 2
-  public_subnet_count   = 2
-  # tgw_subnet_count      = 2
+  azs_count           = 2
+  public_subnet_count = 2
+  # tgw_subnet_count  = 2
 
   # No Private and Database Subnets
   private_subnet_count  = 0
@@ -22,7 +22,7 @@ module "public_vpc" {
   vpc_cidr             = "10.10.0.0/16"
   public_subnet_cidr   = ["10.10.1.0/24", "10.10.2.0/24"]
   
-  # tgw_subnet_cidr      = ["10.10.41.0/28", "10.10.42.0/28"]
+  # tgw_subnet_cidr    = ["10.10.41.0/28", "10.10.42.0/28"]
 
   project      = var.project
   env          = var.env
@@ -37,13 +37,13 @@ module "public_vpc" {
 module "eks_private_vpc" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/vpc"       # Give the path to VPC MODULE accordingly
 
-  vpc_name              = "roboshop_eks_vpc"
+  vpc_name = "roboshop_eks_vpc"
 
   # All the counts should be same 
-  azs_count             = 2
-  private_subnet_count  = 2
-  alb_subnet_count      = 2
-  # tgw_subnet_count    = 2
+  azs_count            = 2
+  private_subnet_count = 2
+  alb_subnet_count     = 2
+  # tgw_subnet_count   = 2
 
   # No Public and Database Subnets
   public_subnet_count   = 0
@@ -52,7 +52,7 @@ module "eks_private_vpc" {
   vpc_cidr             = "10.20.0.0/16"
   private_subnet_cidr  = ["10.20.11.0/24", "10.20.12.0/24"]
   alb_subnet_cidr      = ["10.20.31.0/24", "10.20.32.0/24"]
-  # tgw_subnet_cidr      = ["10.20.41.0/28", "10.20.42.0/28"]
+  # tgw_subnet_cidr    = ["10.20.41.0/28", "10.20.42.0/28"]
 
   project      = var.project
   env          = var.env
@@ -68,12 +68,12 @@ module "eks_private_vpc" {
 module "database_vpc" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/vpc"       # Give the path to VPC MODULE accordingly
 
-  vpc_name              = "roboshop_database_vpc"
+  vpc_name = "roboshop_database_vpc"
 
   # All the counts should be same 
   azs_count             = 2
   database_subnet_count = 2
-  # tgw_subnet_count      = 2
+  # tgw_subnet_count    = 2
 
   # No Private and Database Subnets
   public_subnet_count   = 0
@@ -81,7 +81,7 @@ module "database_vpc" {
   
   vpc_cidr             = "10.30.0.0/16"
   database_subnet_cidr = ["10.30.21.0/24", "10.30.22.0/24"]
-  # tgw_subnet_cidr      = ["10.30.41.0/28", "10.30.42.0/28"]
+  # tgw_subnet_cidr    = ["10.30.41.0/28", "10.30.42.0/28"]
 
   project      = var.project
   env          = var.env
