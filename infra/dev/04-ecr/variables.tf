@@ -1,3 +1,3 @@
 variable "project" { default = "roboshop"  }
-variable "env"     { default = "env"       }
+variable "env"     { default = "dev"       }
 variable "region"  { default = "us-east-1" }
