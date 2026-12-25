@@ -19,7 +19,7 @@ resource "aws_ec2_transit_gateway" "tgw" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${var.project}-${var.env}-tgw"
+      Name = "${local.resource_name}-tgw"
     }
   )
 }
