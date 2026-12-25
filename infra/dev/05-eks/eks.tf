@@ -29,13 +29,13 @@ module "eks" {
   app_node_desired_capacity = 2
   
   # CI NodeGroup Variables
-  create_ci_nodegroup     = true
+  create_ci_nodegroup     = false          # true
   ci_node_instance_types  = ["t3.small"]
   ci_node_capacity_type   = "SPOT"         # ON_DEMAND / SPOT
 
-  ci_node_min_size         = 1
-  ci_node_max_size         = 3
-  ci_node_desired_capacity = 1
+  ci_node_min_size         = 0   # 1
+  ci_node_max_size         = 0   # 3
+  ci_node_desired_capacity = 0   # 1
 
   # Cluster and Node access from Bastion
   enable_cluster_access_from_bastion  = true
