@@ -1,5 +1,5 @@
-variable "project" { default = roboshop }
-variable "env"     { default = dev }
+variable "project" { default = "roboshop" }
+variable "env"     { default = "dev" }
 variable "region"  { default = "us-east-1" }
 variable "vpc_id"  { type = string }
 variable "ami_id"  { default = "ami-0ea87431b78a82070" }
