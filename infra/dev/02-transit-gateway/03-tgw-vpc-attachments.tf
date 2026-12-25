@@ -20,7 +20,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
 # -----------------------------------------------------------
 # EKS Private VPC attachment
 # -----------------------------------------------------------
-resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
+resource "aws_ec2_transit_gateway_vpc_attachment" "private" {
   transit_gateway_id = aws_ec2_transit_gateway.tgw.id
   vpc_id = local.private_vpc_id
   subnet_ids = module.private_vpc_tgw_subnets.tgw_subnet_ids
@@ -31,7 +31,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${local.resource_name}-eks-tgw-attachment"
+      Name = "${local.resource_name}-private-tgw-attachment"
     }
   )
 }
