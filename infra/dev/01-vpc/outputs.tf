@@ -1,0 +1,22 @@
+# ---------------------------------------------------------------------
+# VPC outputs
+# ---------------------------------------------------------------------
+output "public_vpc_id"           { value = module.public_vpc.vpc_id      }
+output "eks_private_vpc_id"      { value = module.eks_private_vpc.vpc_id }
+output "database_vpc_id"         { value = module.database_vpc.vpc_id    }
+
+output "public_vpc_cidr"         { value = module.public_vpc.vpc_cidr      }
+output "eks_private_vpc_cidr"    { value = module.eks_private_vpc.vpc_cidr }
+output "database_vpc_cidr"       { value = module.database_vpc.vpc_cidr    }
+
+output "public_vpc_availability_zones"      { value = module.public_vpc.availability_zones      }
+output "eks_private_vpc_availability_zones" { value = module.eks_private_vpc.availability_zones }
+output "database_vpc_availability_zones"    { value = module.database_vpc.availability_zones    }
+
+output "public_vpc_public_subnet_cidr"       { value = module.public_vpc.public_subnet_cidr       }
+output "eks_private_vpc_private_subnet_cidr" { value = module.eks_private_vpc.private_subnet_cidr }
+output "database_vpc_database_subnet_cidr"   { value = module.database_vpc.database_subnet_cidr   }
+
+output "public_vpc_public_subnet_ids"        { value = module.public_vpc.public_subnet_ids       }
+output "eks_private_vpc_private_subnet_ids"  { value = module.eks_private_vpc.private_subnet_ids }
+output "database_vpc_database_subnet_ids"    { value = module.database_vpc.database_subnet_ids   }
