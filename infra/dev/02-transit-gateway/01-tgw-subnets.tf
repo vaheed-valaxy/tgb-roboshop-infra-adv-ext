@@ -4,7 +4,7 @@
 module "public_vpc_tgw_subnets" {
   # source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
   
-  source = "../../modules/transit-gateway"
+  source = "../../../modules/transit-gateway"
 
   project     = var.project
   env         = var.env
@@ -24,7 +24,7 @@ module "public_vpc_tgw_subnets" {
 module "eks_private_vpc_tgw_subnets" {
   # source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
 
-  source = "../../modules/transit-gateway"
+  source = "../../../modules/transit-gateway"
 
   project     = var.project
   env         = var.env
@@ -44,7 +44,7 @@ module "eks_private_vpc_tgw_subnets" {
 module "database_vpc_tgw_subnets" {
   # source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
 
-  source = "../../modules/transit-gateway"
+  source = "../../../modules/transit-gateway"
   
   project     = var.project
   env         = var.env
