@@ -2,7 +2,7 @@
 # Create TGW Public Subnets
 # ---------------------------------------------
 module "public_vpc_tgw_subnets" {
-  source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
+  # source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
   
   source = "../../modules/transit-gateway"
 
