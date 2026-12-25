@@ -7,7 +7,7 @@ module "eks" {
   project             = var.project  # "shopverse"
   env                 = var.env      # "dev"
 
-  vpc_id                           = module.eks_private_vpc.vpc_id
+  vpc_id                           = module.private_vpc.vpc_id
 
   # Cluster Variables
   cluster_name                     = local.eks_cluster_name
