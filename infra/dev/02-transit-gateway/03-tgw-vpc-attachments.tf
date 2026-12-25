@@ -12,7 +12,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${var.project}-${var.env}-public-tgw-attachment"
+      Name = "${local.resource_name}-public-tgw-attachment"
     }
   )
 }
@@ -22,8 +22,8 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
 # -----------------------------------------------------------
 resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
   transit_gateway_id = aws_ec2_transit_gateway.tgw.id
-  vpc_id = local.eks_private_vpc_id
-  subnet_ids = module.eks_private_vpc_tgw_subnets.tgw_subnet_ids
+  vpc_id = local.private_vpc_id
+  subnet_ids = module.private_vpc_tgw_subnets.tgw_subnet_ids
   
   dns_support  = "enable"
   ipv6_support = "disable"
@@ -31,7 +31,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${var.project}-${var.env}-eks-tgw-attachment"
+      Name = "${local.resource_name}-eks-tgw-attachment"
     }
   )
 }
@@ -50,7 +50,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "database" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${var.project}-${var.env}-database-tgw-attachment"
+      Name = "${local.resource_name}-database-tgw-attachment"
     }
   )
 }
