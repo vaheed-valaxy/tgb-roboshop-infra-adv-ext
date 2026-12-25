@@ -21,7 +21,7 @@ resource "aws_ec2_transit_gateway_route" "public_to_database" {
 # ==================================================
 
 # Private VPC (EKS VPC) -> Database VPC
-resource "aws_ec2_transit_gateway_route" "eks_to_database" {
+resource "aws_ec2_transit_gateway_route" "private_to_database" {
   destination_cidr_block = "10.30.0.0/16"
   transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.private.id
   transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.database.id
