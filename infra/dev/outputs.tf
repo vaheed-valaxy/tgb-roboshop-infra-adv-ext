@@ -9,7 +9,9 @@ output "public_vpc_cidr"         { value = module.public_vpc.vpc_cidr      }
 output "eks_private_vpc_cidr"    { value = module.eks_private_vpc.vpc_cidr }
 output "database_vpc_cidr"       { value = module.database_vpc.vpc_cidr    }
 
-# output "availability_zones"      { value = module.vpc.availability_zones }
+output "public_vpc_availability_zones"      { value = module.public_vpc.availability_zones      }
+output "eks_private_vpc_availability_zones" { value = module.eks_private_vpc.availability_zones }
+output "database_vpc_availability_zones"    { value = module.database_vpc.availability_zones    }
 
 output "public_vpc_public_subnet_cidr"       { value = module.public_vpc.public_subnet_cidr       }
 output "eks_private_vpc_private_subnet_cidr" { value = module.eks_private_vpc.private_subnet_cidr }
