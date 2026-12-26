@@ -4,7 +4,7 @@
 module "alb_sg" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/sg"
 
-  vpc_id         = module.eks_private_vpc.vpc_id
+  vpc_id         = local.private_vpc_id
   sg_name        = local.alb_sg_name
   sg_description = "Roboshop internal ALB Security Group"
 
@@ -35,7 +35,7 @@ resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
   to_port   = 8080
   protocol  = "tcp"
 
-  security_group_id        = module.eks.node_security_group_id
+  security_group_id        = local.eks_node_security_group_id
   source_security_group_id = module.alb_sg.sg_id 
 }
 
@@ -48,12 +48,12 @@ module "alb" {
   alb_name     = "${local.resource_name}-alb"
   internal     = true
   alb_sg_ids   = [module.alb_sg.sg_id]
-  subnets      = module.eks_private_vpc.private_subnet_ids 
+  subnets      = local.private_subnet_ids
 
   target_type  = "ip"
-  vpc_id       = module.eks_private_vpc.vpc_id
+  vpc_id       = local.private_vpc_id
 
-  listener_mode = "http"    # https, http_to_https
+  listener_mode = "http"                                  # https, http_to_https
   # acm_certificate_arn = var.acm_certificate_arn
 
   services = local.roboshop_microservices
