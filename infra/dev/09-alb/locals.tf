@@ -16,7 +16,7 @@ locals {
   }
 
   # ------------------------------------------------------------------------
-  # Roboshop Microservices
+  # Roboshop Micro services
   # ------------------------------------------------------------------------
   roboshop_microservices = {
     catalogue = {
