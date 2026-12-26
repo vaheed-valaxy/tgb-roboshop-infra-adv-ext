@@ -13,7 +13,7 @@ data "terraform_remote_state" "vpc" {
 
   config = {
     bucket = var.remote_state_s3_bucket                               # Name of the remote S3 bucket where the VPC state is stored
-    key    = var.remote_state_s3_bucket_key                           # Path to the VPC tfstate file within the bucket
+    key    = var.vpc_remote_state_s3_bucket_key                       # Path to the VPC tfstate file within the bucket
     region = var.region                                               # Region where the S3 bucket and DynamoDB table exist
   }
 }
@@ -26,7 +26,7 @@ data "terraform_remote_state" "eks" {
 
   config = {
     bucket = var.remote_state_s3_bucket                               # Name of the remote S3 bucket where the EKS state is stored
-    key    = var.remote_state_s3_bucket_key                           # Path to the EKS tfstate file within the bucket
+    key    = var.eks_remote_state_s3_bucket_key                       # Path to the EKS tfstate file within the bucket
     region = var.region                                               # Region where the S3 bucket and DynamoDB table exist
   }
 }
