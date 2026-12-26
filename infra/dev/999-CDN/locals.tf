@@ -6,7 +6,6 @@ locals {
   
   alb_arn      = data.terraform_remote_state.alb.outputs.alb_arn
   alb_dns_name = data.terraform_remote_state.alb.outputs.alb_dns_name
-  
   internal_alb_sg_id = data.terraform_remote_state.alb.outputs.alb_sg_id
 
   common_tags = {
