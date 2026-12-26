@@ -62,7 +62,7 @@ locals {
       tg_name       = "${local.resource_name}-shipping-tg"
       port          = 8080
       health_path   = "/health"
-      path_patterns = ["/api/shipping", "/api/shipping/*"]                     # ["/api/shipping*"]  
+      path_patterns = ["/api/shipping", "/api/shipping/*"]                    # ["/api/shipping*"]  
       priority      = 130
 
       url_rewrite = {
