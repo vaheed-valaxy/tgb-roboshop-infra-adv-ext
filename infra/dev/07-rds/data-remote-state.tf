@@ -36,7 +36,7 @@ data "terraform_remote_state" "bastion" {
 }
 
 # --------------------------------------------------------------------
-# Reference the Remote State from BASTION
+# Reference the Remote State from EKS
 # --------------------------------------------------------------------
 data "terraform_remote_state" "eks" {
   backend = "s3"
