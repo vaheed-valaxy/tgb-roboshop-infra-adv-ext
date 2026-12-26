@@ -10,7 +10,7 @@ locals {
   aws_account_id    = data.aws_caller_identity.current.account_id
 
   vpc_id            = data.terraform_remote_state.vpc.outputs.private_vpc_id
-  public_subnet_ids = data.terraform_remote_state.vpc.outputs.public_subnet_ids
+  public_subnet_ids = data.terraform_remote_state.vpc.outputs.public_vpc_public_subnet_ids
 
   eks_oidc_provider_url = data.terraform_remote_state.eks.outputs.oidc_provider_url
   eks_oidc_provider_arn = data.terraform_remote_state.eks.outputs.oidc_provider_arn
