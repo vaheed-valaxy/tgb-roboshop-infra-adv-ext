@@ -12,7 +12,7 @@ terraform {
   # Remote Backend
   backend "s3" {
     bucket         = "roboshop-dev-tfstate-123"
-    key            = "transit-gateway/terraform.tfstate"
+    key            = "tgw/terraform.tfstate"
     region         = "us-east-1"
     use_lockfile   = true            # Enables native S3 state locking (Terraform 1.10+)
     # encrypt        = true
