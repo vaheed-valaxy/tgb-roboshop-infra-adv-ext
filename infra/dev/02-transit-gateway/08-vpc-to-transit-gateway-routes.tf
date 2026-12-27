@@ -37,6 +37,8 @@ variable "public_tgw_subnet_route_table_ids" {
   description = "Public VPC TGW attachment subnet route table IDs"
   type        = map(string)
 }
+
+
 # ==========================================================
 # VPC SUBNET ROUTE TABLES -> TRANSIT GATEWAY ROUTES
 # ==========================================================
