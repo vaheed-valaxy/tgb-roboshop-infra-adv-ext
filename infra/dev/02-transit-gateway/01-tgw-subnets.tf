@@ -21,7 +21,7 @@ module "public_vpc_tgw_subnets" {
 # ---------------------------------------------
 # Create TGW Private Subnets
 # ---------------------------------------------
-module "eks_private_vpc_tgw_subnets" {
+module "private_vpc_tgw_subnets" {
   # source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/transit-gateway"
 
   source = "../../../modules/transit-gateway"
