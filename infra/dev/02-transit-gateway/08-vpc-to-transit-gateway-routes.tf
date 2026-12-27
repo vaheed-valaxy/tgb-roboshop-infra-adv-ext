@@ -50,24 +50,14 @@ resource "aws_route" "private_to_tgw" {
 # ----------------------------------------------------------
 # DATABASE VPC ROUTES
 # ----------------------------------------------------------
-#
 # MySQL RDS -> Bastion (return traffic)
-#
-# ----------------------------------------------------------
 resource "aws_route" "database_to_public" {
   route_table_id         = module.database_vpc.database_route_table_id
   destination_cidr_block = "10.10.0.0/16"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
 }
 
-# ----------------------------------------------------------
-# DATABASE VPC ROUTES
-# ----------------------------------------------------------
-#
 # MySQL RDS -> EKS workloads (return traffic)
-#
-# ----------------------------------------------------------
-
 resource "aws_route" "database_to_private" {
   route_table_id         = module.database_vpc.database_route_table_id
   destination_cidr_block = "10.20.0.0/16"
