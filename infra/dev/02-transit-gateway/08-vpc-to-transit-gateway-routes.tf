@@ -1,51 +1,3 @@
-# ----------------------------------------------------------
-# Public VPC route tables
-# Bastion and NAT instance subnet route tables
-# ----------------------------------------------------------
-
-variable "public_vpc_route_table_ids" {
-  description = "Public VPC workload subnet route table IDs"
-  type        = map(string)
-}
-
-
-# ----------------------------------------------------------
-# EKS Private VPC route tables
-# ----------------------------------------------------------
-
-variable "eks_private_vpc_route_table_ids" {
-  description = "EKS private workload subnet route table IDs"
-  type        = map(string)
-}
-
-
-# ----------------------------------------------------------
-# Database VPC route tables
-# ----------------------------------------------------------
-
-variable "database_vpc_route_table_ids" {
-  description = "Database subnet route table IDs"
-  type        = map(string)
-}
-
-
-# ----------------------------------------------------------
-# Public VPC TGW attachment subnet route tables
-# ----------------------------------------------------------
-
-variable "public_tgw_subnet_route_table_ids" {
-  description = "Public VPC TGW attachment subnet route table IDs"
-  type        = map(string)
-}
-
-# public_vpc_route_table_ids = {
-#   az1 = module.public_vpc.public_route_table_ids[0]
-#   az2 = module.public_vpc.public_route_table_ids[1]
-# }
-
-
-# ---------------------------------------------------------------------------------------------------------------------------------------- 
-
 # ==========================================================
 # VPC SUBNET ROUTE TABLES -> TRANSIT GATEWAY ROUTES
 # ==========================================================
@@ -60,42 +12,21 @@ variable "public_tgw_subnet_route_table_ids" {
 
 
 # ----------------------------------------------------------
-# 1. PUBLIC VPC -> EKS PRIVATE VPC
+# 1. PUBLIC / EGRESS VPC ROUTES
 # ----------------------------------------------------------
-#
-# Bastion / NAT subnet -> EKS Private VPC
-#
-# ----------------------------------------------------------
-
+# PUBLIC VPC -> PRIVATE VPC
 resource "aws_route" "public_to_private" {
-
-  for_each = var.public_vpc_route_table_ids
-
-  route_table_id         = each.value
+  route_table_id         = module.public_vpc.public_route_table_id
   destination_cidr_block = "10.20.0.0/16"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
-
 }
 
-
-# ----------------------------------------------------------
-# 2. PUBLIC VPC -> DATABASE VPC
-# ----------------------------------------------------------
-#
-# Bastion -> MySQL RDS
-#
-# ----------------------------------------------------------
-
+# PUBLIC VPC -> DATABASE VPC
 resource "aws_route" "public_to_database" {
-
-  for_each = var.public_vpc_route_table_ids
-
-  route_table_id         = each.value
+  route_table_id         = module.public_vpc.public_route_table_id
   destination_cidr_block = "10.30.0.0/16"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
-
 }
-
 
 # ----------------------------------------------------------
 # 3. EKS PRIVATE VPC -> TRANSIT GATEWAY
@@ -109,39 +40,28 @@ resource "aws_route" "public_to_database" {
 # TGW decides which attachment receives the traffic.
 #
 # ----------------------------------------------------------
-
 resource "aws_route" "private_to_tgw" {
-
-  for_each = var.eks_private_vpc_route_table_ids
-
-  route_table_id         = each.value
+  route_table_id         = module.eks_private_vpc.private_route_table_id
   destination_cidr_block = "0.0.0.0/0"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
-
 }
 
 
 # ----------------------------------------------------------
-# 4. DATABASE VPC -> PUBLIC VPC
+# DATABASE VPC ROUTES
 # ----------------------------------------------------------
 #
 # MySQL RDS -> Bastion (return traffic)
 #
 # ----------------------------------------------------------
-
 resource "aws_route" "database_to_public" {
-
-  for_each = var.database_vpc_route_table_ids
-
-  route_table_id         = each.value
+  route_table_id         = module.database_vpc.database_route_table_id
   destination_cidr_block = "10.10.0.0/16"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
-
 }
 
-
 # ----------------------------------------------------------
-# 5. DATABASE VPC -> EKS PRIVATE VPC
+# DATABASE VPC ROUTES
 # ----------------------------------------------------------
 #
 # MySQL RDS -> EKS workloads (return traffic)
@@ -149,13 +69,9 @@ resource "aws_route" "database_to_public" {
 # ----------------------------------------------------------
 
 resource "aws_route" "database_to_private" {
-
-  for_each = var.database_vpc_route_table_ids
-
-  route_table_id         = each.value
+  route_table_id         = module.database_vpc.database_route_table_id
   destination_cidr_block = "10.20.0.0/16"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
-
 }
 
 
