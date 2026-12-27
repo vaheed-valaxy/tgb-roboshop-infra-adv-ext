@@ -39,7 +39,8 @@ AWS handles the route entry.
 Imagine TGW is an office receptionist.  
 - **Association:** Which address book should the receptionist consult?  
 - **Propagation:** Add my address to this address book automatically.  
-- **Static route:** Manually write a special instruction into the address book.  
+- **Static route:** Manually write a special instruction into the address book.
+  
 Your previous implementation manually wrote every address.  
 
 The new implementation allows AWS to maintain most of the address book.  
