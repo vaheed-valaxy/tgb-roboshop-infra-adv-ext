@@ -16,7 +16,7 @@ You only need to remember two concepts.
 Multiple attachments can use the same TGW route table.  
 
 ## 2. Propagation — Tell this route table that I exist  
-**Propagation = automatically advertise my VPC CIDR to this TGW route table.**  
+**Propagation = automatically advertise my VPC CIDR to this TGW route table.**    
 For example, when you propagate the Database attachment to the Spoke route table, AWS automatically adds:  
 ```text
 10.30.0.0/16 → Database attachment
