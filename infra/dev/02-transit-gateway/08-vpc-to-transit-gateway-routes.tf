@@ -38,6 +38,13 @@ variable "public_tgw_subnet_route_table_ids" {
   type        = map(string)
 }
 
+# public_vpc_route_table_ids = {
+#   az1 = module.public_vpc.public_route_table_ids[0]
+#   az2 = module.public_vpc.public_route_table_ids[1]
+# }
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------- 
 
 # ==========================================================
 # VPC SUBNET ROUTE TABLES -> TRANSIT GATEWAY ROUTES
