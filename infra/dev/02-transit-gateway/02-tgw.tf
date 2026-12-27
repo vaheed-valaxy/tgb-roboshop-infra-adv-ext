@@ -8,8 +8,8 @@ resource "aws_ec2_transit_gateway" "tgw" {
   dns_support = "enable"
   vpn_ecmp_support = "enable"
 
-  default_route_table_association = "disable"       # We will explicitly associate each VPC attachment with its respective TGW route table
-  default_route_table_propagation = "disable"       # We will explicitly configure TGW routes.
+  default_route_table_association = "disable"       # Explicitly control which attachments use which RT.
+  default_route_table_propagation = "disable"       # Explicitly control where VPC CIDRs are advertised.
 
   tags = merge(
     local.common_tags,
