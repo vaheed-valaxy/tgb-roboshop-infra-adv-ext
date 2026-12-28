@@ -11,6 +11,19 @@ resource "aws_ec2_transit_gateway_route_table_propagation" "public_to_spoke" {
   transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.spoke.id
 }
 
+# ============================================================
+# PRIVATE VPC PROPAGATION TO SPOKE RT
+#
+# Advertise Private VPC CIDR to Spoke RT.
+#
+# Database VPC can find the Private VPC.
+# ============================================================
+
+resource "aws_ec2_transit_gateway_route_table_propagation" "private_to_spoke" {
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.private.id
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.spoke.id
+}
+
 
 # ============================================================
 # EKS VPC PROPAGATION
