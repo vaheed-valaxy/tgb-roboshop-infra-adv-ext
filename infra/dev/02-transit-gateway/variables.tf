@@ -6,6 +6,7 @@ variable "vpc_id"  { default = null }
 
 variable "remote_state_s3_bucket"         { default = "roboshop-dev-tfstate-123" }       # To read VPC output values
 variable "vpc_remote_state_s3_bucket_key" { default = "vpc/terraform.tfstate" }
+variable "nat_instance_remote_state_s3_bucket_key" { default = "nat_instance/terraform.tfstate" }
   
 variable "common_tags" {
   type    = map(string)
