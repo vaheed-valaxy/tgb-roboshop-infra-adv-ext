@@ -45,6 +45,29 @@ Your previous implementation manually wrote every address.
 
 The new implementation allows AWS to maintain most of the address book.  
 
+---------------------------------------------------------------------------
+
+Selected target = Public attachment.
+
+
+10. Final TGW route table after files 01–06
+This is what you should eventually see in the AWS Transit Gateway route table:
+Destination	Attachment	Type
+10.10.0.0/16	Public	Propagated
+10.20.0.0/16	Private	Propagated
+10.30.0.0/16	Database	Propagated
+0.0.0.0/0	Public	Static
+TGW route	Which file creates it?
+10.10.0.0/16	06-tgw-rt-propagations.tf
+10.20.0.0/16	06-tgw-rt-propagations.tf
+10.30.0.0/16	06-tgw-rt-propagations.tf
+0.0.0.0/0	06-tgw-routes.tf
+This is the complete routing configuration inside the Transit Gateway
+
+But we still need to tell the individual VPC subnet route tables how to reach the Transit Gateway.
+
+That is the responsibility of file 07.
+
 
 
 
