@@ -5,8 +5,15 @@ locals {
   private_vpc_id  = data.terraform_remote_state.vpc.outputs.private_vpc_id
   database_vpc_id = data.terraform_remote_state.vpc.outputs.database_vpc_id
 
+  public_vpc_cidr   = data.terraform_remote_state.vpc.outouts.public_vpc_cidr
   private_vpc_cidr  = data.terraform_remote_state.vpc.outputs.private_vpc_cidr
-  public_subnet_ids = data.terraform_remote_state.vpc.outputs.public_vpc_public_subnet_ids
+  database_vpc_cidr = data.terraform_remote_state.vpc.outputs.database_vpc_cidr
+  
+  public_subnet_ids   = data.terraform_remote_state.vpc.outputs.public_vpc_public_subnet_ids
+  private_subnet_ids  = data.terraform_remote_state.vpc.outputs.private_vpc_private_subnet_ids
+  database_subnet_ids = data.terraform_remote_state.vpc.outputs.database_vpc_database_subnet_ids
+  
+  
 
   public_vpc_availability_zones   = data.terraform_remote_state.vpc.outputs.public_vpc_availability_zones
   private_vpc_availability_zones  = data.terraform_remote_state.vpc.outputs.private_vpc_availability_zones
