@@ -57,6 +57,7 @@ resource "aws_route" "private_to_tgw" {
 # The VPC local route handles ALB-to-target communication.
 #
 # Add Public VPC route for clients originating from Public VPC.
+# Not needed if traffic is originating from Cloudfront
 # ============================================================
 
 resource "aws_route" "alb_to_public_vpc" {
