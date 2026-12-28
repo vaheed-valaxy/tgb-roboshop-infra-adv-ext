@@ -94,13 +94,8 @@ resource "aws_route" "database_to_private" {
 # PUBLIC VPC TGW ATTACHMENT SUBNETS.
 #
 # ----------------------------------------------------------
-
 resource "aws_route" "public_tgw_subnets_to_nat" {
-
-  for_each = var.public_tgw_subnet_route_table_ids
-
-  route_table_id         = each.value
+  route_table_id         = module.public_vpc.public_route_table_id
   destination_cidr_block = "0.0.0.0/0"
   network_interface_id   = module.nat_instance.primary_network_interface_id
-
 }
