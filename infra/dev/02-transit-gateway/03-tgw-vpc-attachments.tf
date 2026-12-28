@@ -15,7 +15,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${local.resource_name}-public-tgw-attachment"
+      Name = "${local.resource_name}-public-vpc-tgw-attachment"
     }
   )
 }
@@ -37,7 +37,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "private" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${local.resource_name}-private-tgw-attachment"
+      Name = "${local.resource_name}-private-vpc-tgw-attachment"
     }
   )
 }
@@ -59,7 +59,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "database" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${local.resource_name}-database-tgw-attachment"
+      Name = "${local.resource_name}-database-vpc-tgw-attachment"
     }
   )
 }
