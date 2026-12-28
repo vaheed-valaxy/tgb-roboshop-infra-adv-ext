@@ -22,6 +22,7 @@ output "private_vpc_private_subnet_ids"   { value = module.private_vpc.private_s
 output "database_vpc_database_subnet_ids" { value = module.database_vpc.database_subnet_ids }
 output "private_alb_subnet_ids"           { value = module.private_vpc.alb_subnet_ids       }
 
-output "public_vpc_public_route_table_id"     { value = module.public_vpc.public_route_table_id     }
-output "private_vpc_private_route_table_id"   { value = module.private_vpc.private_route_table_id   }
-output "database_vpc_database_route_table_id" { value = module.database_vpc.database_route_table_id }
+output "public_vpc_public_route_table_id"       { value = module.public_vpc.public_route_table_id     }
+output "private_vpc_private_route_table_id"     { value = module.private_vpc.private_route_table_id   }
+output "database_vpc_database_route_table_id"   { value = module.database_vpc.database_route_table_id }
+output "private_vpc_private_alb_route_table_id" { value = module.private_vpc.alb_route_table_id       }
