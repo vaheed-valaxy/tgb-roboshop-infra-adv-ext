@@ -20,3 +20,7 @@ output "database_vpc_database_subnet_cidr" { value = module.database_vpc.databas
 output "public_vpc_public_subnet_ids"     { value = module.public_vpc.public_subnet_ids     }
 output "private_vpc_private_subnet_ids"   { value = module.private_vpc.private_subnet_ids   }
 output "database_vpc_database_subnet_ids" { value = module.database_vpc.database_subnet_ids }
+
+output "public_vpc_public_route_table_id"     { value = module.public_vpc.public_route_table_id     }
+output "private_vpc_private_route_table_id"   { value = module.private_vpc.private_route_table_id   }
+output "database_vpc_database_route_table_id" { value = module.database_vpc.database_route_table_id }
