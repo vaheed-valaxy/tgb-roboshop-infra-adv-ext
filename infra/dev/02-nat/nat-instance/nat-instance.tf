@@ -12,6 +12,7 @@ module "nat_instance" {
   
   # public_subnet_cidr                      = module.public_vpc.public_subnet_cidr         # for private instance sg purpose
   # private_subnet_cidr                     = module.private_vpc.private_subnet_cidr       # for database instance sg purpose
+  
   # private_subnet_ids                      = local.private_subnet_ids                     # module.eks_private_vpc.private_subnet_ids 
 
   root_volume_size                        = 8       # ( default: 8 )
@@ -19,7 +20,7 @@ module "nat_instance" {
   # private_route_table_id                  = module.private_vpc.private_route_table_id                      # Private-to-NAT purpose
   # database_route_table_id                 = module.database_vpc.database_route_table_id                    # Database-to-NAT purpose
   
-  # tgw_attachment_vpc_route_table_id = local.tgw_attachment_vpc_public_route_table_id                         # TGW-to-NAT purpose
+  
 
   remote_ip_to_connect_nat_instance = "0.0.0.0/0"      # For nat-instance sg  # "${var.remote_ip_to_connect_nat_instance}/32"
 
