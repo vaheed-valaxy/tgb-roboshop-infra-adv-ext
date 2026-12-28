@@ -26,6 +26,8 @@ locals {
   tgw_attachment_vpc_public_route_table_id   = module.public_vpc_tgw_subnets.tgw_attachment_vpc_route_table_id
   tgw_attachment_vpc_private_route_table_id  = module.private_vpc_tgw_subnets.tgw_attachment_vpc_route_table_id
   tgw_attachment_vpc_database_route_table_id = module.database_vpc_tgw_subnets.tgw_attachment_vpc_route_table_id
+
+  nat_primary_network_interface_id = data.terraform_remote_state.nat_instance.outputs.nat_primary_network_interface_id
   
   common_tags = {
     Project     = var.project
