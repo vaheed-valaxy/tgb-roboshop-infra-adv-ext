@@ -23,9 +23,9 @@
 # ------------------------------------------------------------
 
 resource "aws_route" "public_tgw_subnets_to_nat" {
-  route_table_id         = module.public_vpc_tgw_subnets.tgw_attachment_vpc_route_table_id
+  route_table_id         = local.tgw_attachment_vpc_public_route_table_id
   destination_cidr_block = "0.0.0.0/0"
-  network_interface_id   = module.nat_instance.primary_network_interface_id
+  network_interface_id   = local.nat_primary_network_interface_id
 
   depends_on = [
     aws_ec2_transit_gateway_vpc_attachment.public
@@ -40,8 +40,8 @@ resource "aws_route" "public_tgw_subnets_to_nat" {
 # ------------------------------------------------------------
 
 resource "aws_route" "public_tgw_subnets_to_private_vpc" {
-  route_table_id         = module.public_vpc_tgw_subnets.tgw_attachment_vpc_route_table_id
-  destination_cidr_block = module.private_vpc.vpc_cidr
+  route_table_id         = local.tgw_attachment_vpc_public_route_table_id
+  destination_cidr_block = local.private_vpc_cidr
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
 
   depends_on = [
@@ -58,8 +58,8 @@ resource "aws_route" "public_tgw_subnets_to_private_vpc" {
 # ------------------------------------------------------------
 
 resource "aws_route" "public_tgw_subnets_to_database_vpc" {
-  route_table_id         = module.public_vpc_tgw_subnets.tgw_attachment_vpc_route_table_id
-  destination_cidr_block = module.database_vpc.vpc_cidr
+  route_table_id         = local.tgw_attachment_vpc_public_route_table_id
+  destination_cidr_block = local.database_vpc_cidr
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
 
   depends_on = [
