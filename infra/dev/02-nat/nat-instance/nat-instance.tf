@@ -3,7 +3,7 @@ module "nat_instance" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/nat-instance"
  
   vpc_id                                  = local.public_vpc_id
-  source_cidrs                            = local.private_vpc_cidr          # private_vpc cidr  and/or database_vpc cidr 
+  source_cidrs                            = [local.private_vpc_cidr]        # private_vpc cidr  and/or database_vpc cidr 
   ami_id                                  = var.ami_id                      # "ami-0ea87431b78a82070"
   public_key_name                         = var.public_key_name             # "us-east-1"
   instance_type                           = "t3.micro"                      # var.instance_type
