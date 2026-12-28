@@ -9,6 +9,9 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
   dns_support  = "enable"
   ipv6_support = "disable"
 
+  transit_gateway_default_route_table_association = false
+  transit_gateway_default_route_table_propagation = false
+
   tags = merge(
     local.common_tags,
     {
@@ -28,6 +31,9 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "private" {
   dns_support  = "enable"
   ipv6_support = "disable"
 
+  transit_gateway_default_route_table_association = false
+  transit_gateway_default_route_table_propagation = false
+
   tags = merge(
     local.common_tags,
     {
@@ -46,6 +52,9 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "database" {
 
   dns_support  = "enable"
   ipv6_support = "disable"
+
+  transit_gateway_default_route_table_association = false
+  transit_gateway_default_route_table_propagation = false
 
   tags = merge(
     local.common_tags,
