@@ -10,7 +10,7 @@ module "nat_instance" {
   root_volume_size                        = 8       # ( default: 8 )
 
   public_subnet_ID_to_launch_nat_instance = local.public_subnet_ids[0]
-  remote_ip_to_connect_nat_instance        = "0.0.0.0/0"      # For nat-instance sg  # "${var.remote_ip_to_connect_nat_instance}/32"
+  remote_ip_to_connect_nat_instance       = "0.0.0.0/0"      # For nat-instance sg  # "${var.remote_ip_to_connect_nat_instance}/32"
 
   # public_subnet_cidr                      = module.public_vpc.public_subnet_cidr         # for private instance sg purpose
   # private_subnet_cidr                     = module.private_vpc.private_subnet_cidr       # for database instance sg purpose
