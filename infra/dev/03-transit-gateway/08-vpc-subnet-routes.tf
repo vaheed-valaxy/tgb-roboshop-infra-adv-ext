@@ -41,6 +41,16 @@ resource "aws_route" "public_to_database_vpc" {
 
 resource "aws_route" "private_to_tgw" {
   route_table_id         = local.private_route_table_id
+  destination_cidr_block = "10.30.0.0/0"
+  transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
+
+  depends_on = [
+    aws_ec2_transit_gateway_vpc_attachment.private
+  ]
+}
+
+resource "aws_route" "private_to_tgw" {
+  route_table_id         = local.private_route_table_id
   destination_cidr_block = "0.0.0.0/0"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
 
