@@ -1,40 +1,53 @@
 # ==================================================
-# EKS PRIVATE VPC ROUTES
+# PUBLIC VPC TGW ROUTE TABLE
 # ==================================================
 
-resource "aws_route" "eks_private_to_tgw" {
-
-  route_table_id = module.eks_private_vpc.private_route_table_id
-
-  destination_cidr_block = "0.0.0.0/0"
-
-  transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
+# Public VPC -> Private VPC (EKS VPC)
+resource "aws_ec2_transit_gateway_route" "public_to_private" {
+  destination_cidr_block = "10.20.0.0/16"
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.public.id
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.private.id
 }
 
-
-# ==================================================
-# PUBLIC / EGRESS VPC ROUTES
-# ==================================================
-
-resource "aws_route" "egress_to_database_tgw" {
-
-  route_table_id = module.public_vpc.public_route_table_id
-
+# Public VPC -> Database VPC
+resource "aws_ec2_transit_gateway_route" "public_to_database" {
   destination_cidr_block = "10.30.0.0/16"
-
-  transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.public.id
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.database.id
 }
 
+# ==================================================
+# PRIVATE VPC (EKS VPC) TGW ROUTE TABLE
+# ==================================================
+
+# Private VPC (EKS VPC) -> Database VPC
+resource "aws_ec2_transit_gateway_route" "private_to_database" {
+  destination_cidr_block = "10.30.0.0/16"
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.private.id
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.database.id
+}
+
+# Private VPC (EKS VPC) -> Internet through Public VPC
+resource "aws_ec2_transit_gateway_route" "private_to_public" {
+  destination_cidr_block = "0.0.0.0/0"
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.private.id
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.public.id
+}
 
 # ==================================================
-# DATABASE VPC ROUTES
+# DATABASE VPC TGW ROUTE TABLE
 # ==================================================
 
-resource "aws_route" "database_to_egress_tgw" {
+# Database VPC -> Private VPC (EKS VPC)
+resource "aws_ec2_transit_gateway_route" "database_to_private" {
+  destination_cidr_block = "10.20.0.0/16"
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.database.id
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.private.id
+}
 
-  route_table_id = module.database_vpc.database_route_table_id
-
+# Database VPC -> PUBLIC VPC
+resource "aws_ec2_transit_gateway_route" "database_to_public" {
   destination_cidr_block = "10.10.0.0/16"
-
-  transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.database.id
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.public.id
 }
