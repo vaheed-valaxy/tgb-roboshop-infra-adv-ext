@@ -7,23 +7,20 @@ module "nat_instance" {
   ami_id                                  = var.ami_id                      # "ami-0ea87431b78a82070"
   public_key_name                         = var.public_key_name             # "us-east-1"
   instance_type                           = "t3.micro"                      # var.instance_type
+  root_volume_size                        = 8       # ( default: 8 )
 
   public_subnet_ID_to_launch_nat_instance = local.public_subnet_ids[0]
+  remote_ip_to_connect_nat_instance        = "0.0.0.0/0"      # For nat-instance sg  # "${var.remote_ip_to_connect_nat_instance}/32"
+
   
   # public_subnet_cidr                      = module.public_vpc.public_subnet_cidr         # for private instance sg purpose
   # private_subnet_cidr                     = module.private_vpc.private_subnet_cidr       # for database instance sg purpose
   
   # private_subnet_ids                      = local.private_subnet_ids                     # module.eks_private_vpc.private_subnet_ids 
-
-  root_volume_size                        = 8       # ( default: 8 )
   
   # private_route_table_id                  = module.private_vpc.private_route_table_id                      # Private-to-NAT purpose
   # database_route_table_id                 = module.database_vpc.database_route_table_id                    # Database-to-NAT purpose
   
-  
-
-  remote_ip_to_connect_nat_instance = "0.0.0.0/0"      # For nat-instance sg  # "${var.remote_ip_to_connect_nat_instance}/32"
-
   # is_nat_instance = true
   # is_eip_required = true
 
