@@ -5,7 +5,7 @@ locals {
   private_vpc_id  = data.terraform_remote_state.vpc.outputs.private_vpc_id
   database_vpc_id = data.terraform_remote_state.vpc.outputs.database_vpc_id
 
-  public_vpc_cidr   = data.terraform_remote_state.vpc.outouts.public_vpc_cidr
+  public_vpc_cidr   = data.terraform_remote_state.vpc.outputs.public_vpc_cidr
   private_vpc_cidr  = data.terraform_remote_state.vpc.outputs.private_vpc_cidr
   database_vpc_cidr = data.terraform_remote_state.vpc.outputs.database_vpc_cidr
   
