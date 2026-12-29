@@ -39,7 +39,7 @@ resource "aws_route" "public_to_database_vpc" {
 # More-specific propagated routes handle other VPCs.
 # ============================================================
 
-resource "aws_route" "private_to_tgw" {
+resource "aws_route" "private_to_database_vpc" {
   route_table_id         = local.private_route_table_id
   destination_cidr_block = "10.30.0.0/0"
   transit_gateway_id     = aws_ec2_transit_gateway.tgw.id
