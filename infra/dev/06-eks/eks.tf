@@ -42,7 +42,8 @@ module "eks" {
   enable_node_ssh_access_from_bastion = true
   node_ssh_key_name = var.public_key_name       # "us-east-1"
 
-  bastion_sg_id = local.bastion_sg_id                     
+  # bastion_sg_id = local.bastion_sg_id      
+  bastion_cidrs = local.bastion_cidrs
 
 
   # public_subnet_ids   = module.vpc.public_subnet_ids      # For Tagging 
