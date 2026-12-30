@@ -53,6 +53,12 @@ variable "enable_cluster_access_from_bastion"  { default = false }
 variable "enable_node_ssh_access_from_bastion" { default = false }
 variable "bastion_sg_id"                       { default = null }
 
+variable "bastion_cidrs" { 
+  type     = list(string)
+  default  = []   
+  # nullable = false
+}
+
 
 ############################################     Variables for Tagging subnets for ELB    #######################################################################
 # variable "public_subnet_ids"  { type = list(string) }
