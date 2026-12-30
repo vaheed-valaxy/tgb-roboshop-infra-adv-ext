@@ -99,7 +99,7 @@ module "database_vpc" {
 # =========================================================================
 
 resource "aws_internet_gateway" "eks_private_vpc_igw" {
-  vpc_id = module.eks_private_vpc.vpc_id
+  vpc_id = module.private_vpc.vpc_id
 
   tags = {
     Name = "roboshop-dev-eks-private-vpc-igw"
