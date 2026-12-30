@@ -38,7 +38,7 @@ resource "aws_eks_cluster" "main" {
 
 # Allow EKS cluster access from Bastion Host on Port: 443 using BASTION SG
 resource "aws_security_group_rule" "eks_api_from_bastion" {
-  count = (var.cluster_endpoint_public_access == false && var.enable_bastion_access && var.bastion_sg_id != null) ? 1 : 0
+  count = (var.cluster_endpoint_public_access == false && var.enable_cluster_access_from_bastion && var.bastion_sg_id != null) ? 1 : 0
   
   description = "Allow bastion to access EKS API"
   type        = "ingress"
@@ -52,7 +52,7 @@ resource "aws_security_group_rule" "eks_api_from_bastion" {
 
 # Allow EKS cluster access from Bastion Host on Port: 443 using BASTION CIDRS
 resource "aws_security_group_rule" "eks_api_from_bastion" {
-  count = (var.cluster_endpoint_public_access == false && var.enable_bastion_access && length(var.bastion_cidrs) > 0) ? 1 : 0
+  count = (var.cluster_endpoint_public_access == false && var.enable_node_ssh_access_from_bastion && length(var.bastion_cidrs) > 0) ? 1 : 0
   
   description = "Allow bastion to access EKS API"
   type        = "ingress"
