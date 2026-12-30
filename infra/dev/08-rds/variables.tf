@@ -3,12 +3,12 @@ variable "env"     { default = "dev"       }
 variable "region"  { default = "us-east-1" }
 
 variable "bastion_cidrs" { 
-  type = list
+  type = list(string)
   default = ["10.10.0.0/16"] 
 }
 
 variable "eks_cidrs" { 
-  type = list
+  type = list(string)
   default = ["10.20.0.0/16"] 
 }
 
