@@ -1,7 +1,7 @@
 locals {
   resource_name = "${var.project}-${var.env}"
 
-  alb_name    = ${local.resource_name}-alb"
+  alb_name    = "${local.resource_name}-alb"
   alb_sg_name = "${local.resource_name}-alb-sg"
 
   private_vpc_id = data.terraform_remote_state.vpc.outputs.private_vpc_id
