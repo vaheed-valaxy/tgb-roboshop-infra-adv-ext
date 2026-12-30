@@ -33,7 +33,7 @@ resource "aws_security_group_rule" "bastion_sg_to_eks_node_ssh" {
 }
 
 # Bastion to EKS node SSH using BASTION CIDRS
-resource "aws_security_group_rule" "bastion_cidr_to_eks_node_ssh" {
+resource "aws_security_group_rule" "bastion_cidrs_to_eks_node_ssh" {
   count = var.enable_node_ssh_access_from_bastion && length(var.bastion_cidrs) > 0 ? 1 : 0
 
   type              = "ingress"
