@@ -20,9 +20,9 @@ resource "aws_security_group" "eks_node_sg" {
   }
 }
 
-# Bastion to EKS node SSH
+# Bastion to EKS node SSH using BASTION SG
 resource "aws_security_group_rule" "bastion_to_eks_node_ssh" {
-  count = var.enable_node_ssh_access_from_bastion ? 1: 0
+  count = var.enable_node_ssh_access_from_bastion && var.bastion_sg_id != null ? 1 : 0
 
   type              = "ingress"
   from_port         = 22
@@ -30,6 +30,18 @@ resource "aws_security_group_rule" "bastion_to_eks_node_ssh" {
   protocol          = "tcp"
   security_group_id = aws_security_group.eks_node_sg.id
   source_security_group_id = var.bastion_sg_id
+}
+
+# Bastion to EKS node SSH using BASTION CIDRS
+resource "aws_security_group_rule" "bastion_to_eks_node_ssh" {
+  count = var.enable_node_ssh_access_from_bastion && length(var.bastion_cidrs) > 0 ? 1 : 0
+
+  type              = "ingress"
+  from_port         = 22
+  to_port           = 22
+  protocol          = "tcp"
+  security_group_id = aws_security_group.eks_node_sg.id
+  cidr_blocks       = var.bastion_cidrs
 }
 
 # Launch Template for Node Group
