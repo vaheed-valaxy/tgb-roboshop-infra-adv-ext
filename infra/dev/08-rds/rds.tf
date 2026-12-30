@@ -14,21 +14,25 @@ resource "aws_security_group_rule" "bastion_to_mysql" {
   from_port                = 3306
   to_port                  = 3306
   protocol                 = "tcp"
-  source_security_group_id = local.bastion_sg_id
-  security_group_id        = module.rds_mysql_sg.sg_id
-
+  
+  cidr_blocks       = var.bastion_cidrs
+  security_group_id = module.rds_mysql_sg.sg_id
+  
+  # source_security_group_id = local.bastion_sg_id
   # depends_on = [module.bastion_sg]
 }
 
 # EKS cluster  --->  mysql (database_subnet)
-resource "aws_security_group_rule" "backend_to_mysql" {
+resource "aws_security_group_rule" "eks_to_mysql" {
   type                     = "ingress"
   from_port                = 3306
   to_port                  = 3306
   protocol                 = "tcp"
-  source_security_group_id = local.eks_node_security_group_id
-  security_group_id        = module.rds_mysql_sg.sg_id
 
+  cidr_blocks        = var.eks_cidrs
+  security_group_id  = module.rds_mysql_sg.sg_id
+
+  # source_security_group_id = local.eks_node_security_group_id
   # depends_on = [module.backend_sg]
 }
 
