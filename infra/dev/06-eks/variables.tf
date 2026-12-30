@@ -1,6 +1,7 @@
 variable "project" { default = "roboshop"  }
 variable "env"     { default = "dev"       }
 variable "region"  { default = "us-east-1" }
+variable "public_key_name" { default = "us-east-1" }
 
 variable "bastion_cidrs" { default = ["10.0.0.0/16"] }
 
