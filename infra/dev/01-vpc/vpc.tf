@@ -92,3 +92,17 @@ module "database_vpc" {
   # eks_vpc_public_subnet_tags  = local.eks_vpc_public_subnet_tags       # For ELB (external) purpose
   # eks_vpc_private_subnet_tags = local.eks_vpc_private_subnet_tags      # For ELB (internal) purpose
 }
+
+# =========================================================================
+# Internet Gateway required for CloudFront VPC Origin.
+# This does NOT make the private subnets public.
+# =========================================================================
+
+resource "aws_internet_gateway" "eks_private_vpc_igw" {
+  vpc_id = module.eks_private_vpc.vpc_id
+
+  tags = {
+    Name = "roboshop-dev-eks-private-vpc-igw"
+    Env  = "dev"
+  }
+}
